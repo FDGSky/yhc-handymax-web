@@ -1,7 +1,8 @@
-/* YHC Handymax Solutions — Interactive App, Centralized Photos & Trilingual i18n */
+/* YHC Handymax Solutions — Real Logo, PrimeTvNashville Pricing Model & Trilingual Estimator */
 'use strict';
 
 const PHOTOS = {
+  logoMark: './assets/yhc_logo_mark.webp',
   logoBadge: './assets/yhc_logo_badge.webp',
   hero: './assets/hero_miami_mount.webp',
   marbleFireplace: './assets/work_marble_fireplace.webp',
@@ -13,33 +14,31 @@ const PHOTOS = {
 };
 
 const BASES = {
-  tv_65: { price: 65, isBundle: false, includesFixedBracket: false, isPs5: false },
-  tv_over65: { price: 85, isBundle: false, includesFixedBracket: false, isPs5: false },
-  bundle_99: { price: 99, isBundle: true, includesFixedBracket: true, isPs5: false },
-  bundle_140: { price: 140, isBundle: true, includesFixedBracket: false, isPs5: false },
-  bundle_150: { price: 150, isBundle: true, includesFixedBracket: true, isPs5: false },
-  bundle_180: { price: 180, isBundle: true, includesFixedBracket: false, isPs5: false },
-  ps5_only: { price: 60, isBundle: false, includesFixedBracket: false, isPs5: true }
+  tv_55: { price: 110, isTwoTvPkg: false, isCustom: false },
+  tv_over55: { price: 150, isTwoTvPkg: false, isCustom: false },
+  pkg_199: { price: 199, isTwoTvPkg: true, isCustom: false },
+  pkg_230: { price: 230, isTwoTvPkg: true, isCustom: false },
+  pkg_260: { price: 260, isTwoTvPkg: true, isCustom: false },
+  custom_specialty: { price: null, isTwoTvPkg: false, isCustom: true }
 };
 
-const BRACKETS = {
-  own: { price: 0 },
-  included: { price: 0 },
-  assemble: { price: 20 },
-  fixed_70: { price: 35 },
-  motion_70: { price: 60 },
-  fixed_100: { price: 65 },
-  motion_100: { price: 85 }
+const WALLS = {
+  drywall: { price: 0, isHard: false },
+  hardwall: { price: 25, isHard: true }
+};
+
+const CABLES = {
+  none: { price: 0, drywallOnly: false },
+  raceway: { price: 40, drywallOnly: false },
+  inwall_drywall: { price: 70, drywallOnly: true },
+  inwall_kit: { price: 250, drywallOnly: true }
 };
 
 const ADDONS = {
-  hide_tv_cords: { price: 30 },
-  soundbar_install: { price: 30 },
-  hide_sb_cords: { price: 30 },
-  led_lights: { price: 30 },
-  ps5_addon: { price: 60 },
-  uninstall_tv: { price: 30 },
-  second_tech: { price: 80 }
+  over_fireplace: { price: 25, isQuote: false },
+  bracket_advice: { price: 0, isQuote: false },
+  soundbar: { price: 0, isQuote: true },
+  ps5_led: { price: 0, isQuote: true }
 };
 
 const I18N = {
@@ -59,8 +58,8 @@ const I18N = {
 
     'hero.eyebrow': 'MIAMI-DADE & BROWARD · EN / ES / PT',
     'hero.title': 'TV Mounting & Home Installs Done Level.',
-    'hero.lead': 'Anchored into real wall studs, concrete, or marble — never drywall shortcuts. Brackets stocked on-truck up to 100", clean in-wall cable routing, and transparent Miami pricing.',
-    'hero.priceNote': 'Standard mounting from $65 · All-in bundles from $99',
+    'hero.lead': 'Anchored into real wall studs, concrete, brick, stone, or marble — never drywall shortcuts. Clean cable concealment, two-person handling on large screens, and upfront Miami pricing.',
+    'hero.priceNote': 'From $110 per TV for standard mounting · Two-TV packages from $199',
     'hero.ctaEstimate': 'Estimate & Book',
     'hero.ctaWhatsapp': 'WhatsApp Now',
     'hero.insetTitle': 'Real Miami Installations',
@@ -69,127 +68,117 @@ const I18N = {
     'trust.llcTitle': 'Florida Active LLC',
     'trust.igTitle': 'Real Field Portfolio',
     'trust.igSub': 'Verified work on @yhchandymaxsolutions',
-    'trust.bracketsTitle': 'Brackets On-Truck',
-    'trust.bracketsSub': 'Fixed & full-motion mounts ready on-site',
+    'trust.handlingTitle': '2-Person Over 55"',
+    'trust.handlingSub': 'Two-person handling for large displays',
     'trust.langsTitle': 'EN · ES · PT Crew',
     'trust.langsSub': 'English, Español & Português spoken',
 
     'services.kicker': 'WHAT WE INSTALL',
     'services.title': 'One clean wall. Zero guesswork.',
-    'services.sub': 'Engineered for South Florida homes and condos — drywall with studs, concrete block, brick, tile, and marble feature walls.',
-    'services.c1.tag': 'From $65',
-    'services.c1.title': 'TV Wall Mounting (32"–100")',
-    'services.c1.desc': 'Laser-leveled placement on real studs or masonry anchors. Standard up to 65" ($65) or oversized 65"+ ($85).',
-    'services.c2.title': 'In-Wall Cable Concealment',
-    'services.c2.desc': 'Clean internal HDMI & signal routing through hollow drywall so nothing dangles under your display or soundbar.',
-    'services.c3.tag': '$30 each',
-    'services.c3.title': 'Soundbars & LED Ambience',
-    'services.c3.desc': 'Center-aligned soundbar brackets, soundbar wire hiding, and colorful LED bias backlights installed cleanly up to 80".',
-    'services.c4.title': 'PS5 & Gaming Wall Mounts',
-    'services.c4.desc': 'Sleek vertical wall mounting for PlayStation 5 beside your screen with breathable airflow clearance and tidy HDMI routing.',
-    'services.c5.tag': 'All Surfaces',
-    'services.c5.title': 'Concrete, Brick, Tile & Marble',
-    'services.c5.desc': 'Diamond/carbide masonry drilling and fireplace heat-clearance calibration for South Florida condos and signature walls.',
-    'services.c6.title': 'Brackets Stocked On-Site',
-    'services.c6.desc': 'No guessing VESA patterns online. We bring low-profile fixed and full-motion heavy-duty steel brackets straight to your door.',
+    'services.sub': 'Built for South Florida condos and homes — drywall with studs, brick, stone, tile, concrete, metal studs, and fireplace feature walls.',
+    'services.c1.tag': 'From $110',
+    'services.c1.title': 'TV Wall Mounting (32"–85"+)',
+    'services.c1.desc': 'Up to 55" from $110 (drywall no extra) or over 55" from $150 with two-person handling, level calibration, and cleanup.',
+    'services.c2.tag': 'From $40',
+    'services.c2.title': 'Cable Concealment Options',
+    'services.c2.desc': 'Surface raceway ($40/run), in-wall drywall routing ($70/run), or a complete installed in-wall power kit ($250/kit).',
+    'services.c3.tag': '+$25 extra',
+    'services.c3.title': 'Fireplaces & Hard Surfaces',
+    'services.c3.desc': 'Heat clearance check over fireplaces ($25+ extra) and heavy anchors for brick, stone, tile, concrete, or metal ($25+ extra).',
+    'services.c4.tag': 'Custom Quote',
+    'services.c4.title': 'Samsung Frame & MantelMount',
+    'services.c4.desc': 'Slim-fit Frame TV alignment, One Connect Box routing, Art Mode setup, and pull-down MantelMount installations quoted individually.',
+    'services.c5.tag': 'Same Visit',
+    'services.c5.title': 'Soundbars, PS5 & LED Backlights',
+    'services.c5.desc': 'Center-aligned soundbars, flush wall-mounted PS5 consoles, and colorful LED bias light strips added cleanly during your TV visit.',
+    'services.c6.tag': 'VESA Help',
+    'services.c6.title': 'Bracket Guidance & Safety',
+    'services.c6.desc': 'Prices exclude the bracket. We help you pick the right fixed, tilting, or full-motion VESA bracket for your screen size and wall.',
 
-    'pricing.kicker': 'UPFRONT MIAMI RATES',
-    'pricing.title': 'Clear base rates, value bundles & zero surprise add-ons.',
-    'pricing.sub': 'Tap any service or bundle below to load it directly into the live estimator.',
-    'pricing.t1.title': 'TV Installation up to 65"',
-    'pricing.t1.cap': 'Use your own mount or add one',
-    'pricing.perTv': 'labor',
-    'pricing.t1.f1': 'Laser level & stud/masonry anchor check',
-    'pricing.t1.f2': 'Bracket rail mounting & safety lock test',
-    'pricing.t1.f3': 'Workspace vacuum & dust cleanup',
+    'pricing.kicker': 'SIMPLE, UPFRONT PRICING',
+    'pricing.title': 'Pick your TV size or two-TV package and quote in seconds.',
+    'pricing.sub': 'Tap any service or multi-TV package below to load it straight into the interactive calculator.',
+    'pricing.fromLabel': 'From',
+    'pricing.perTv': 'per TV',
+    'pricing.t1.title': 'TV up to 55 inches',
+    'pricing.t1.cap': 'Typically 45 to 75 min · Bracket not included',
+    'pricing.t1.f1': 'Level, secure mount calibrated on studs',
+    'pricing.t1.f2': 'Safety lock check & workspace cleanup',
+    'pricing.t1.f3': 'Drywall mounting at no extra cost',
     'pricing.selectBtn': 'Select in Calculator',
     'pricing.mostBooked': 'Most Booked',
-    'pricing.t2.title': 'TV Installation over 65"',
-    'pricing.t2.cap': '66" to 100" large format screens',
-    'pricing.t2.f1': 'Heavy-load anchor spacing for oversized frames',
-    'pricing.t2.f2': '1 tech + client lift OR optional 2nd tech (+$80)',
-    'pricing.t2.f3': 'Precision alignment & safety walkthrough',
-    'pricing.t3.title': 'PS5 Wall Mount Setup',
-    'pricing.t3.cap': 'Standalone or added to TV visit',
-    'pricing.perUnit': 'unit',
-    'pricing.t3.f1': 'Flush vertical mount with thermal clearance',
-    'pricing.t3.f2': 'Secure drywall or concrete anchoring',
-    'pricing.t3.f3': 'Neat power & HDMI routing alignment',
-    'pricing.loadBundle': 'Load $99 Bundle',
-    'pricing.loadBundle140': 'Load $140 Bundle',
-    'pricing.loadBundle150': 'Load $150 Bundle',
-    'pricing.loadBundle180': 'Load $180 Bundle',
+    'pricing.t2.title': 'TV over 55 inches',
+    'pricing.t2.cap': 'Typically 60 to 90 min · Bracket not included',
+    'pricing.t2.f1': 'Two-person handling for large screens',
+    'pricing.t2.f2': 'Level, secure anchoring on studs',
+    'pricing.t2.f3': 'Drywall mounting at no extra cost',
+    'pricing.t3.title': 'Frame TV & MantelMount',
+    'pricing.t3.cap': 'Specialty setups quoted separately',
+    'pricing.customWord': 'Custom Quote',
+    'pricing.t3.f1': 'Samsung Frame slim-fit & Art Mode setup',
+    'pricing.t3.f2': 'One Connect Box concealed cable planning',
+    'pricing.t3.f3': 'Pull-down MantelMount clearance calibration',
+    'pricing.loadPkg199': 'Select $199 Package',
+    'pricing.loadPkg230': 'Select $230 Package',
+    'pricing.loadPkg260': 'Select $260 Package',
 
-    'bundles.badge': 'Featured Drywall Bundles · Subject to Active Availability',
-    'bundles.title': 'All-In & Multi-TV Promo Packages',
-    'bundles.sub': 'Promo pricing applies to hollow drywall walls for concealed cord routing. Confirmed upon booking.',
-    'bundles.b1.title': 'All-In Single TV (≤65")',
-    'bundles.b1.desc': 'TV install up to 65" + Fixed bracket included + Drywall hidden cords',
-    'bundles.b2.title': '2-TV Drywall Bundle (≤65")',
-    'bundles.b2.desc': '2 TV installs up to 65" + Drywall hidden cords (use own brackets or add)',
-    'bundles.b3.title': 'All-In Large TV (>65")',
-    'bundles.b3.desc': 'TV install over 65" + Heavy fixed bracket included + Drywall hidden cords',
-    'bundles.b4.title': '2-TV Large Bundle (>65")',
-    'bundles.b4.desc': '2 TV installs over 65" + Drywall hidden cords (use own brackets or add)',
+    'bundles.badge': 'Two-TV Packages · Same Visit & Address',
+    'bundles.title': 'Multi-TV Value Packages (Drywall Only · Not Over Fireplace)',
+    'bundles.sub': 'Typical visit 90 to 150 min. Brackets not included. Exact price depends on wall type and mount difficulty.',
+    'bundles.b1.title': '2 TVs, up to 55" max each',
+    'bundles.b1.desc': 'Same visit, same address · drywall only · not over a fireplace · typically 90–120 min',
+    'bundles.b2.title': '1 TV ≤55" + 1 TV ≤70" max',
+    'bundles.b2.desc': 'Same visit, same address · drywall only · not over a fireplace · mixed size rooms',
+    'bundles.b3.title': '2 TVs, up to 70" max each',
+    'bundles.b3.desc': 'Same visit, same address · drywall only · not over a fireplace · includes two-person handling',
 
-    'rates.bracketsTitle': 'Brackets & Hardware',
-    'rates.r1': "Assemble client's full-motion bracket",
-    'rates.r2': 'Fixed bracket (up to 70")',
-    'rates.r3': 'Full-motion bracket (up to 70")',
-    'rates.r4': 'Heavy fixed bracket (up to 100")',
-    'rates.r5': 'Heavy full-motion bracket (up to 100")',
-    'rates.addonsTitle': 'Add-Ons & Concealment',
-    'rates.a1': 'Hide TV cords in-wall (drywall only)',
-    'rates.a2': 'Soundbar wall installation',
-    'rates.a3': 'Hide soundbar cords in-wall (drywall only)',
-    'rates.a4': 'Colorful LED backlights + install (up to 80")',
-    'rates.a5': 'Uninstall an existing TV',
+    'rates.wallTitle': 'Wall Surface & Fireplace Options',
+    'rates.w1': 'Standard Drywall (with wood or metal studs)',
+    'rates.free': 'No extra charge',
+    'rates.w2': 'Over a fireplace (heat clearance & path check)',
+    'rates.w3': 'Brick, stone, tile, concrete, or metal wall',
+    'rates.addonsTitle': 'Cable Concealment Add-Ons',
+    'rates.a1': 'Surface raceway (clean paintable channel)',
+    'rates.a2': 'In-wall cable routing (drywall only)',
+    'rates.a3': 'In-wall cable concealment kit with installation',
 
-    'disclosure.title': 'Transparent 70"+ 2-Technician Policy — Avoid the $80 Fee',
-    'disclosure.text': 'Televisions 70" and larger safely require two people to lift onto the wall bracket. If a 2nd YHC technician is requested, an $80 two-tech fee applies — 100% avoidable ($0) whenever you or someone on-site can help lift the screen during that 60-second step.',
-    'disclosure.accTitle': 'Good to know before booking +',
-    'disclosure.accBody': 'In-wall cord concealment runs low-voltage cables inside hollow drywall bays; concrete, brick, tile, and stone walls require masonry anchors and surface cord options. Exact job total is always confirmed upfront before drilling begins, and you pay only after inspection and level check.',
+    'disclosure.title': 'Upfront Starting Prices · Bracket Not Included',
+    'disclosure.text': 'Prices start from the amounts shown — your final cost depends on installation difficulty, wall type, and the mount being installed. Exact price is confirmed by our team before any work begins.',
+    'disclosure.accTitle': 'Good to know before you book +',
+    'disclosure.accBody': 'Pull-down mantel mounts (MantelMount and similar) and Samsung Frame TV installations are quoted separately. We do not sell mounts, but we help you choose the right VESA-compatible bracket for your TV and wall. Every job includes laser-level calibration, secure stud/masonry anchoring, and cleanup.',
 
-    'quote.kicker': 'INSTANT QUOTE CALCULATOR',
-    'quote.title': 'Build your exact Miami estimate in 30 seconds.',
-    'quote.sub': 'Configure your TV size, wall type, bracket, and extras — then send the itemized summary straight via WhatsApp or SMS.',
-    'quote.s1': 'Select Base Installation or Bundle',
-    'quote.s2': 'Wall Surface Type',
-    'quote.s3': 'Wall Bracket Option',
-    'quote.s4': 'Add-Ons & Finishing Touches',
+    'quote.kicker': 'QUICK TV ESTIMATE',
+    'quote.title': 'Get your price estimate in a minute.',
+    'quote.sub': 'Configure your TV size or package, wall material, and cable concealment — then send the summary directly via WhatsApp or SMS.',
+    'quote.s1': 'Select TV Size or Two-TV Package',
+    'quote.s2': 'Wall Material',
+    'quote.s3': 'Cable Concealment',
+    'quote.s4': 'Fireplace & Extra Options',
     'quote.s5': 'Your Details & Preferred Time',
 
-    'est.b.tv65': 'TV Installation (up to 65")',
-    'est.b.tvOver65': 'TV Installation (over 65")',
-    'est.b.b99': 'All-In Single TV (≤65" + Fixed Bracket + Drywall Hide Cords)',
-    'est.b.b140': '2-TV Drywall Bundle (≤65" each + Hidden Cords)',
-    'est.b.b150': 'All-In Large TV (>65" + Big Fixed Bracket + Drywall Hide Cords)',
-    'est.b.b180': '2-TV Large Bundle (>65" each + Hidden Cords)',
-    'est.b.ps5': 'PS5 Wall Installation Only',
+    'est.quoteWord': 'Quote',
+    'est.b.tv55': 'TV up to 55 inches',
+    'est.b.tvOver55': 'TV over 55 inches (Two-person handling)',
+    'est.b.p199': '2 TVs up to 55" max each (drywall)',
+    'est.b.p230': '1 TV ≤55" + 1 TV ≤70" (drywall)',
+    'est.b.p260': '2 TVs up to 70" max each (drywall)',
+    'est.b.custom': 'Samsung Frame TV / Pull-Down MantelMount',
+    'est.pkgCondWarn': 'Note: Two-TV package rates ($199/$230/$260) apply to drywall walls not over a fireplace; hard surface or fireplace surcharges may adjust final quote.',
 
-    'est.w.drywall': 'Drywall w/ studs (In-wall cords supported)',
-    'est.w.masonry': 'Concrete / Brick / Tile (Masonry anchors)',
-    'est.w.fireplace': 'Marble / Over Fireplace',
-    'est.w.hintMasonry': 'Note: Concrete, brick, tile, and marble walls cannot carry hidden cords inside drywall bays; drywall cord concealment switches are disabled for this surface.',
-    'est.w.hintBundleMasonry': 'Promo note: In-wall cord hiding bundles require standard hollow drywall. Select Drywall above or switch to Standard TV Mounting ($65 / $85) for masonry/marble.',
+    'est.w.drywall': 'Drywall (No extra charge)',
+    'est.w.hardwall': 'Brick, Stone, Tile, Concrete or Metal',
+    'est.w.hintHardwall': 'Note: In-wall drywall routing ($70) and in-wall drywall kits ($250) require hollow drywall; surface raceway ($40/run) remains available for masonry/concrete walls.',
 
-    'est.bracketIncluded': 'Fixed bracket is already included at $0 in your selected All-In Bundle.',
-    'est.bracketPs5': 'PS5 wall mount includes console hardware mounting; TV brackets are not required.',
-    'est.br.own': 'Have my own bracket',
-    'est.br.included': 'Fixed bracket (Included in Bundle)',
-    'est.br.assemble': 'Assemble my full-motion bracket',
-    'est.br.fixed70': 'Fixed bracket (up to 70")',
-    'est.br.motion70': 'Full-motion bracket (up to 70")',
-    'est.br.fixed100': 'Heavy fixed bracket (up to 100")',
-    'est.br.motion100': 'Heavy full-motion bracket (up to 100")',
+    'est.c.none': 'None (Standard neat tie)',
+    'est.c.raceway': 'Surface raceway (per run)',
+    'est.c.inwallDrywall': 'In-wall cable routing (drywall only)',
+    'est.c.inwallKit': 'In-wall kit with installation (per kit)',
 
-    'est.ad.hideTv': 'Hide TV cords in-wall (drywall only)',
-    'est.ad.soundbar': 'Soundbar wall installation',
-    'est.ad.hideSb': 'Hide soundbar cords in-wall (drywall)',
-    'est.ad.led': 'Colorful LED backlights + install (≤80")',
-    'est.ad.ps5': 'Add PS5 wall installation',
-    'est.ad.uninstall': 'Uninstall old TV',
-    'est.ad.twoTech': 'Request 2nd Technician for 70"+ TV (Avoidable $0 if you help lift)',
+    'est.ad.fireplace': 'Mount over a fireplace (heat check)',
+    'est.ad.bracketAdvice': 'Need help choosing my TV bracket',
+    'est.ad.freeNote': 'Included ($0)',
+    'est.ad.soundbar': 'Add soundbar mounting',
+    'est.ad.ps5Led': 'Add PS5 wall mount or LED lights',
 
     'quote.f.name': 'Full Name',
     'quote.f.namePh': 'e.g. Carlos Mendez',
@@ -201,19 +190,21 @@ const I18N = {
     'quote.win.tomPm': 'Tomorrow Afternoon (1 PM - 6 PM)',
     'quote.win.week': 'Flexible This Week',
     'quote.f.line': 'Send Request To Line',
-    'quote.f.notes': 'Optional Notes (TV sizes, wall outlet location, condo COI, extra shelving)',
-    'quote.f.notesPh': 'e.g. 75" Samsung in Doral, concrete wall',
+    'quote.f.notes': 'Optional Notes (TV sizes, bracket model, condo COI, handyman tasks)',
+    'quote.f.notesPh': 'e.g. 65" TV + soundbar in Doral, concrete wall',
 
-    'ticket.kicker': 'LIVE ESTIMATE SUMMARY',
-    'ticket.totalLabel': 'Estimated Total',
-    'ticket.disclaimer': 'Final exact price is confirmed before work begins. Pay only after inspection & level check.',
+    'ticket.kicker': 'ESTIMATE SUMMARY',
+    'ticket.totalLabel': 'Starting Estimate',
+    'ticket.disclaimer': 'Final exact price is confirmed by our team before any work begins. Brackets are not included.',
     'ticket.waBtn': 'Send Estimate via WhatsApp',
     'ticket.smsBtn': 'Send SMS',
     'ticket.copyBtn': 'Copy Quote',
     'ticket.callBtn': 'Prefer a call?',
-    'ticket.wallLabel': 'Wall Surface',
-    'ticket.bracketLabel': 'Bracket',
-    'ticket.includedTag': 'Included',
+    'ticket.wallLabel': 'Wall',
+    'ticket.cableLabel': 'Cables',
+    'ticket.fromPrefix': 'From',
+    'ticket.customTotal': 'Custom Quote',
+    'ticket.plusCustomQuote': '+ custom items',
     'ticket.copiedToast': 'Estimate copied to clipboard',
 
     'work.kicker': 'RECENT MIAMI PORTFOLIO',
@@ -228,7 +219,7 @@ const I18N = {
     'work.badgeSetup': 'Gaming Setup',
     'work.badgeHardware': 'Pro Hardware',
     'work.g1.title': 'Marble Wall & Linear Fireplace',
-    'work.g1.sub': 'Flush calibration above heat zone',
+    'work.g1.sub': 'Heat-clearance calibration above hearth',
     'work.g2.title': 'TV + Soundbar + Red LED Ambience',
     'work.g2.sub': 'Concealed drywall cabling above outlets',
     'work.g3.title': 'Zero-Cord Drywall + Blue LED Glow',
@@ -237,30 +228,30 @@ const I18N = {
     'work.g4.sub': 'Concrete wall precision anchoring in Miami',
     'work.g5.title': 'TV + Wall-Mounted PS5 & Soundbar',
     'work.g5.sub': 'Airflow clearance & clean HDMI routing',
-    'work.g6.title': 'Steel Brackets, Anchors & Brush Plates',
-    'work.g6.sub': 'Every size & wall type stocked on our vehicle',
+    'work.g6.title': 'Precision Leveling, Anchors & Cable Kits',
+    'work.g6.sub': 'Calibrated tools for drywall, brick & concrete',
 
     'process.kicker': 'HOW BOOKING WORKS',
     'process.title': 'Four fast steps from quote to clean wall.',
-    'process.sub': 'Most single-TV visits wrap up cleanly in 45 to 90 minutes with zero mess left behind.',
-    'process.s1.t': 'Send Size & Wall',
-    'process.s1.d': 'Pick your TV size, wall type, and extras in the calculator or send a quick photo of your wall via WhatsApp or text.',
-    'process.s2.t': 'Confirm Slot & Bracket',
-    'process.s2.d': 'We lock in a clear arrival window and confirm whether you already have a bracket or want us to bring one on-site.',
-    'process.s3.t': 'Laser Level & Anchor',
-    'process.s3.d': 'Anchored solidly into wood/metal studs or masonry — cables hidden cleanly inside drywall when selected, then vacuumed.',
-    'process.s4.t': 'Inspect & Pay',
-    'process.s4.d': 'Test tilt/swivel motion, verify eye-level symmetry, and check cords before settling your confirmed total.',
+    'process.sub': 'Up to 55" takes 45–75 min; larger screens 60–90 min with cleanup included.',
+    'process.s1.t': 'Choose Size & Surface',
+    'process.s1.d': 'Pick up to 55", over 55", or a Two-TV package, plus drywall or hard surface and cable concealment.',
+    'process.s2.t': 'Confirm Bracket & Slot',
+    'process.s2.d': 'We confirm your exact starting price, help verify your VESA bracket fit, and lock in a convenient arrival window.',
+    'process.s3.t': 'Level, Anchor & Conceal',
+    'process.s3.d': 'Anchored into real studs or masonry — surface raceway or in-wall drywall routing completed with dust cleanup.',
+    'process.s4.t': 'Inspect & Settle',
+    'process.s4.d': 'Test tilt/swivel action, verify dead-level symmetry, and check cable routing with our workmanship warranty.',
 
-    'handyman.kicker': 'HANDYMAX EXTRAS',
+    'handyman.kicker': 'HOME INSTALLATIONS',
     'handyman.title': 'Bundle other wall & home installations on the same trip.',
-    'handyman.sub': 'Already booking a TV mount? Tap any task below to add it to your inquiry notes — no second trip fee needed.',
-    'handyman.h1.t': 'Floating Shelves & Accent Millwork',
-    'handyman.h1.d': 'Level floating media shelves, decorative wall ledges, and room accent mounting under your display.',
-    'handyman.h2.t': 'Heavy Mirrors & Gallery Frames',
-    'handyman.h2.d': 'French-cleat mirrors, large canvas art, and laser-aligned multi-frame walls anchored cleanly.',
-    'handyman.h3.t': 'Curtain Rods, Blinds & Furniture',
-    'handyman.h3.d': 'Drilled concrete header curtain rods, black-out roller shades, and flat-pack media console assembly.',
+    'handyman.sub': 'Already booking a TV mount? Tap any task below to add it to your inquiry notes — no second trip needed.',
+    'handyman.h1.t': 'Floating Shelves & Millwork',
+    'handyman.h1.d': 'Level floating media shelves, decorative ledges, cabinets, and console walls aligned under your TV.',
+    'handyman.h2.t': 'Mirrors, Frames & Wall Decor',
+    'handyman.h2.d': 'Heavy mirrors, gallery walls, artwork, and curtain rods or blinds mounted level and secure.',
+    'handyman.h3.t': 'Furniture & Commercial Displays',
+    'handyman.h3.d': 'TV stands, desks, dressers, and commercial office displays or conference-room screens installed cleanly.',
     'handyman.addBtn': '+ Add to inquiry notes',
     'handyman.addedToast': 'Added to quote notes',
 
@@ -277,22 +268,22 @@ const I18N = {
     'areas.citySelectedToast': 'Area added to calculator',
 
     'faq.kicker': 'BEFORE YOU BOOK',
-    'faq.title': 'Frequently asked questions.',
-    'faq.sub': 'Straight answers about brackets, concrete condo walls, hidden cords, and pricing.',
-    'faq.q1': 'Do I need to buy my own TV mount first?',
-    'faq.a1': 'No. We carry fixed brackets up to 70" ($35), full-motion up to 70" ($60), heavy fixed up to 100" ($65), and heavy full-motion up to 100" ($85) right on our truck. If you already own a mount, standard labor starts at $65 (up to 65") or $85 (over 65"), or $20 to assemble a full-motion box.',
-    'faq.q2': 'Can cords be hidden inside concrete or marble condo walls?',
-    'faq.a2': 'In-wall cord concealment ($30 per TV or soundbar) works inside standard hollow drywall cavities. Solid concrete block, brick, stone, or marble walls cannot carry loose cords internally without cutting channels; on masonry condo walls we anchor cleanly and advise neat cord-cover or console placement.',
-    'faq.q3': 'How does the $80 second-technician fee work for 70"+ TVs?',
-    'faq.a3': 'Screens 70 inches and larger require two people to lift safely onto the wall bracket. If you or someone at home can help lift the TV during that brief step, the fee is $0 (avoided completely). If you prefer we dispatch a 2nd technician, it is a flat $80.',
-    'faq.q4': 'Can you mount my PS5 and install LED lights behind the TV in the same visit?',
-    'faq.a4': 'Yes! Wall-mounting a PlayStation 5 is $60 and colorful LED backlights with installation (up to 80") are $30 when added to your appointment.',
-    'faq.q5': 'What languages does your installation crew speak?',
-    'faq.a5': 'We are fluent in English, Español, and Português — making communication smooth with homeowners, property managers, and condo concierges across Miami-Dade and Broward.',
-    'faq.q6': 'What happens if I need my old TV unmounted first?',
-    'faq.a6': 'We uninstall existing TVs and brackets for $30 per unit, keeping your hardware together if you are moving or repurposing the screen.',
-    'faq.q7': 'Do you offer same-day appointments and a workmanship guarantee?',
-    'faq.a7': 'Yes, same-day and next-day slots are available whenever our dispatch schedule allows, and you always inspect level alignment, stud/masonry hold, and cable routing before completing payment.',
+    'faq.title': 'Questions people ask before booking.',
+    'faq.sub': 'Straight answers about brackets, cable concealment, hard walls, and warranty.',
+    'faq.q1': 'Do you bring the TV bracket?',
+    'faq.a1': 'Prices do not include the bracket, and we do not sell mounts. We help you choose the right VESA-compatible fixed, tilting, or full-motion bracket for your TV and wall, then mount and level it securely.',
+    'faq.q2': 'Can you hide the cables, and how much does it cost?',
+    'faq.a2': 'Yes. A surface raceway is $40 per run, routing inside drywall bays is $70 per run, and a complete in-wall cable kit with installation is $250 per kit.',
+    'faq.q3': 'How long does installation take?',
+    'faq.a3': 'TVs up to 55 inches usually take 45 to 75 minutes, and TVs over 55 inches take 60 to 90 minutes (two-TV packages range from 90 to 150 minutes depending on cable concealment and surfaces).',
+    'faq.q4': 'What if my wall is brick, concrete, tile, stone or metal?',
+    'faq.a4': 'Drywall has no extra charge ($0). Hard surfaces — brick, stone, tile, concrete, or metal — start at $25 extra to cover heavy masonry drilling and specialized anchors.',
+    'faq.q5': 'Can you mount over a fireplace or handle Samsung Frame / MantelMounts?',
+    'faq.a5': 'Yes. Fireplace mounting starts from $25 extra including heat-clearance and wire-path checks. Samsung Frame TVs and pull-down MantelMounts are quoted individually before any work starts.',
+    'faq.q6': 'What languages does your crew speak?',
+    'faq.a6': 'We speak English, Español, and Português — making communication simple with homeowners, property managers, and condo front desks across Miami-Dade and Broward.',
+    'faq.q7': 'Is there a workmanship warranty, and do you offer same-day slots?',
+    'faq.a7': 'Yes — every installation includes a workmanship warranty, level calibration, and cleanup. Same-day and next-day appointments are available when schedule capacity allows.',
 
     'hours.kicker': 'DISPATCH HOURS (MIAMI TIME)',
     'hours.title': 'Weekly installation schedule.',
@@ -312,7 +303,7 @@ const I18N = {
     'final.sub': 'Call, text, or send your WhatsApp calculator summary in English, Español, or Português to lock in your Miami-Dade or Broward slot.',
     'final.calcBtn': 'Open Calculator',
 
-    'footer.about': 'TV wall mounting, in-wall drywall cord concealment, soundbars, LED ambience lighting, PS5 wall mounts, and home handyman installations across Miami-Dade & Broward.',
+    'footer.about': 'TV wall mounting, cable concealment (surface raceway & in-wall routing), fireplace setups, soundbars, PS5 mounts, and home installations across Miami-Dade & Broward.',
     'footer.contactTitle': 'Direct Contact',
     'footer.linksTitle': 'Sections',
     'footer.legalTitle': 'Policies & Legal',
@@ -339,8 +330,8 @@ const I18N = {
 
     'hero.eyebrow': 'MIAMI-DADE Y BROWARD · EN / ES / PT',
     'hero.title': 'Montaje de TV e Instalaciones a Nivel.',
-    'hero.lead': 'Fijación real sobre vigas, concreto o mármol — nunca atajos en drywall. Soportes disponibles hasta 100", cables ocultos en pared y tarifas transparentes en Miami.',
-    'hero.priceNote': 'Instalación estándar desde $65 · Combos todo incluido desde $99',
+    'hero.lead': 'Fijación en vigas reales, concreto, ladrillo, piedra o mármol — sin atajos en drywall. Ocultado limpio de cables, manejo por dos personas en pantallas grandes y tarifas claras en Miami.',
+    'hero.priceNote': 'Desde $110 por TV en montaje estándar · Paquetes de 2 TVs desde $199',
     'hero.ctaEstimate': 'Cotizar y Reservar',
     'hero.ctaWhatsapp': 'WhatsApp Ahora',
     'hero.insetTitle': 'Trabajos Reales en Miami',
@@ -349,127 +340,117 @@ const I18N = {
     'trust.llcTitle': 'Empresa Activa en Florida',
     'trust.igTitle': 'Portafolio Real',
     'trust.igSub': 'Trabajos reales en @yhchandymaxsolutions',
-    'trust.bracketsTitle': 'Soportes a Bordo',
-    'trust.bracketsSub': 'Bases fijas y articuladas hasta 100"',
+    'trust.handlingTitle': '2 Personas (>55")',
+    'trust.handlingSub': 'Manejo entre dos técnicos para TV grandes',
     'trust.langsTitle': 'Equipo EN · ES · PT',
     'trust.langsSub': 'Atención en Español, English y Português',
 
     'services.kicker': 'QUÉ INSTALAMOS',
     'services.title': 'Una pared limpia. Cero improvisación.',
-    'services.sub': 'Equipados para casas y condominios en el sur de Florida — drywall con vigas, bloque de concreto, ladrillo, porcelanato y mármol.',
-    'services.c1.tag': 'Desde $65',
-    'services.c1.title': 'Montaje de TV (32"–100")',
-    'services.c1.desc': 'Nivelación láser sobre vigas reales o anclajes de concreto. Hasta 65" ($65) o pantallas de más de 65" ($85).',
-    'services.c2.title': 'Cables Ocultos en Pared',
-    'services.c2.desc': 'Paso limpio de HDMI y cables dentro de pared drywall hueca para que nada cuelgue bajo el televisor o la barra.',
-    'services.c3.tag': '$30 c/u',
-    'services.c3.title': 'Soundbars y Luces LED',
-    'services.c3.desc': 'Instalación centrada de barra de sonido, ocultado de sus cables e iluminación LED trasera de colores hasta 80".',
-    'services.c4.title': 'Montaje de PS5 en Pared',
-    'services.c4.desc': 'Soporte vertical limpio para PlayStation 5 junto a tu TV con ventilación libre y cableado ordenado.',
-    'services.c5.tag': 'Toda Superficie',
-    'services.c5.title': 'Concreto, Ladrillo, Tile y Mármol',
-    'services.c5.desc': 'Perforación especializada para concreto de condominios y calibración térmica sobre chimeneas lineales.',
-    'services.c6.title': 'Soportes en el Vehículo',
-    'services.c6.desc': 'Sin adivinar medidas VESA. Llevamos bases de acero fijas y articuladas listas para instalar el mismo día.',
+    'services.sub': 'Equipados para casas y condominios del sur de Florida — drywall con vigas, ladrillo, piedra, cerámica, concreto, metal y paredes sobre chimenea.',
+    'services.c1.tag': 'Desde $110',
+    'services.c1.title': 'Montaje de TV (32"–85"+)',
+    'services.c1.desc': 'Hasta 55" desde $110 (drywall sin cargo extra) o más de 55" desde $150 con manejo para pantallas grandes y calibración a nivel.',
+    'services.c2.tag': 'Desde $40',
+    'services.c2.title': 'Ocultado de Cables',
+    'services.c2.desc': 'Canaleta exterior ($40/tramo), paso interno dentro de drywall ($70/tramo) o kit eléctrico empotrado completo ($250/kit).',
+    'services.c3.tag': '+$25 extra',
+    'services.c3.title': 'Chimeneas y Superficies Duras',
+    'services.c3.desc': 'Revisión térmica sobre chimenea ($25+ extra) y anclaje para ladrillo, piedra, porcelanato, concreto o metal ($25+ extra).',
+    'services.c4.tag': 'Cotización',
+    'services.c4.title': 'Samsung Frame y MantelMount',
+    'services.c4.desc': 'Alineación al ras de Samsung Frame con One Connect Box, Modo Arte y soportes abatibles MantelMount cotizados por separado.',
+    'services.c5.tag': 'Misma Visita',
+    'services.c5.title': 'Soundbars, PS5 y Luces LED',
+    'services.c5.desc': 'Barras de sonido centradas, montaje vertical de PS5 en pared e iluminación LED trasera añadidos en la misma cita.',
+    'services.c6.tag': 'Asesoría VESA',
+    'services.c6.title': 'Guía de Soporte y Seguridad',
+    'services.c6.desc': 'Los precios no incluyen la base. Te ayudamos a elegir el soporte fijo, inclinable o full-motion correcto para tu TV y pared.',
 
-    'pricing.kicker': 'TARIFAS CLARAS EN MIAMI',
-    'pricing.title': 'Precios base directos, combos y cero sorpresas.',
-    'pricing.sub': 'Toca cualquier servicio o combo para cargarlo directo en el cotizador en vivo.',
-    'pricing.t1.title': 'Instalación de TV hasta 65"',
-    'pricing.t1.cap': 'Usa tu soporte o agrega uno aquí',
-    'pricing.perTv': 'mano de obra',
-    'pricing.t1.f1': 'Nivel láser y fijación real en vigas o concreto',
-    'pricing.t1.f2': 'Armado de rieles y prueba de seguridad',
-    'pricing.t1.f3': 'Limpieza de polvo al finalizar',
+    'pricing.kicker': 'TARIFAS CLARAS',
+    'pricing.title': 'Elige el tamaño de tu TV o paquete de 2 TVs y cotiza al instante.',
+    'pricing.sub': 'Toca cualquier opción o paquete abajo para cargarlo directo en el cotizador interactivo.',
+    'pricing.fromLabel': 'Desde',
+    'pricing.perTv': 'por TV',
+    'pricing.t1.title': 'TV hasta 55 pulgadas',
+    'pricing.t1.cap': 'De 45 a 75 min aprox. · Base no incluida',
+    'pricing.t1.f1': 'Montaje a nivel y fijación en vigas',
+    'pricing.t1.f2': 'Prueba de seguridad y limpieza final',
+    'pricing.t1.f3': 'Drywall sin costo adicional',
     'pricing.selectBtn': 'Elegir en Cotizador',
     'pricing.mostBooked': 'Más Pedido',
-    'pricing.t2.title': 'Instalación de TV mayor a 65"',
-    'pricing.t2.cap': 'Pantallas grandes de 66" a 100"',
-    'pricing.t2.f1': 'Anclaje reforzado para formatos grandes',
-    'pricing.t2.f2': '1 técnico + ayuda del cliente O 2do técnico (+$80)',
-    'pricing.t2.f3': 'Alineación fina y verificación en sitio',
-    'pricing.t3.title': 'Instalación de PS5 en Pared',
-    'pricing.t3.cap': 'Individual o junto a tu instalación de TV',
-    'pricing.perUnit': 'unidad',
-    'pricing.t3.f1': 'Montaje vertical al ras con flujo de aire',
-    'pricing.t3.f2': 'Fijación segura en drywall o concreto',
-    'pricing.t3.f3': 'Orden de cables HDMI y corriente',
-    'pricing.loadBundle': 'Cargar Combo $99',
-    'pricing.loadBundle140': 'Cargar Combo $140',
-    'pricing.loadBundle150': 'Cargar Combo $150',
-    'pricing.loadBundle180': 'Cargar Combo $180',
+    'pricing.t2.title': 'TV mayor a 55 pulgadas',
+    'pricing.t2.cap': 'De 60 a 90 min aprox. · Base no incluida',
+    'pricing.t2.f1': 'Manejo de dos personas para pantallas grandes',
+    'pricing.t2.f2': 'Anclaje preciso y nivelado en vigas',
+    'pricing.t2.f3': 'Drywall sin costo adicional',
+    'pricing.t3.title': 'Frame TV y MantelMount',
+    'pricing.t3.cap': 'Montajes especiales cotizados aparte',
+    'pricing.customWord': 'Cotizar Aparte',
+    'pricing.t3.f1': 'Samsung Frame al ras y ajuste Modo Arte',
+    'pricing.t3.f2': 'Ruta oculta de caja One Connect',
+    'pricing.t3.f3': 'Calibración de brazo abatible MantelMount',
+    'pricing.loadPkg199': 'Elegir Paquete $199',
+    'pricing.loadPkg230': 'Elegir Paquete $230',
+    'pricing.loadPkg260': 'Elegir Paquete $260',
 
-    'bundles.badge': 'Combos Destacados en Drywall · Sujetos a Disponibilidad',
-    'bundles.title': 'Paquetes Todo Incluido y Multi-TV',
-    'bundles.sub': 'Las promos de cables ocultos aplican en pared drywall hueca. Se confirman al reservar.',
-    'bundles.b1.title': '1 TV Todo Incluido (≤65")',
-    'bundles.b1.desc': 'Instalación TV hasta 65" + Soporte fijo incluido + Cables ocultos en drywall',
-    'bundles.b2.title': 'Combo 2 TVs en Drywall (≤65")',
-    'bundles.b2.desc': 'Instalación de 2 TVs hasta 65" + Cables ocultos en drywall (con tus bases o nuevas)',
-    'bundles.b3.title': '1 TV Grande Todo Incluido (>65")',
-    'bundles.b3.desc': 'Instalación TV mayor a 65" + Soporte fijo grande incluido + Cables ocultos drywall',
-    'bundles.b4.title': 'Combo 2 TVs Grandes (>65")',
-    'bundles.b4.desc': 'Instalación de 2 TVs mayores a 65" + Cables ocultos drywall (con tus bases o nuevas)',
+    'bundles.badge': 'Paquetes de 2 TVs · Misma Visita y Dirección',
+    'bundles.title': 'Paquetes Multi-TV (Solo Drywall · No Sobre Chimenea)',
+    'bundles.sub': 'Tiempo estimado 90 a 150 min. Bases no incluidas. El monto final depende del muro y soporte.',
+    'bundles.b1.title': '2 TVs hasta 55" máx. c/u',
+    'bundles.b1.desc': 'Misma visita y dirección · solo drywall · no sobre chimenea · aprox. 90–120 min',
+    'bundles.b2.title': '1 TV ≤55" + 1 TV ≤70" máx.',
+    'bundles.b2.desc': 'Misma visita y dirección · solo drywall · no sobre chimenea · combinación de espacios',
+    'bundles.b3.title': '2 TVs hasta 70" máx. c/u',
+    'bundles.b3.desc': 'Misma visita y dirección · solo drywall · no sobre chimenea · incluye manejo entre dos',
 
-    'rates.bracketsTitle': 'Soportes y Herrajes',
-    'rates.r1': 'Armar soporte articulado del cliente',
-    'rates.r2': 'Soporte fijo (hasta 70")',
-    'rates.r3': 'Soporte articulado full-motion (hasta 70")',
-    'rates.r4': 'Soporte fijo reforzado (hasta 100")',
-    'rates.r5': 'Soporte articulado reforzado (hasta 100")',
-    'rates.addonsTitle': 'Extras y Cables Ocultos',
-    'rates.a1': 'Ocultar cables de TV en pared (solo drywall)',
-    'rates.a2': 'Instalación de barra de sonido (Soundbar)',
-    'rates.a3': 'Ocultar cables de barra de sonido (solo drywall)',
-    'rates.a4': 'Luces LED de colores con instalación (hasta 80")',
-    'rates.a5': 'Desinstalar un televisor existente',
+    'rates.wallTitle': 'Superficies de Pared y Chimenea',
+    'rates.w1': 'Drywall estándar (vigas de madera o metal)',
+    'rates.free': 'Sin cargo extra',
+    'rates.w2': 'Sobre chimenea (revisión térmica y cables)',
+    'rates.w3': 'Pared de ladrillo, piedra, cerámica, concreto o metal',
+    'rates.addonsTitle': 'Adicionales de Ocultado de Cables',
+    'rates.a1': 'Canaleta exterior estética (surface raceway)',
+    'rates.a2': 'Paso interno de cables en pared (solo drywall)',
+    'rates.a3': 'Kit empotrado interno con instalación',
 
-    'disclosure.title': 'Política Transparente para TVs de 70"+ — Evita el Cargo de $80',
-    'disclosure.text': 'Las pantallas de 70" o más requieren dos personas para levantarlas con seguridad hacia la base. Si solicitas un 2do técnico de YHC aplica un cargo de $80 — 100% evitable ($0) si tú o alguien en casa puede ayudar a levantar el TV durante ese instante.',
+    'disclosure.title': 'Tarifas Base Claras · Soporte No Incluido',
+    'disclosure.text': 'Los precios mostrados son tarifas iniciales — el costo final depende de la dificultad, el tipo de pared y el soporte a instalar. Confirmamos tu monto exacto antes de comenzar.',
     'disclosure.accTitle': 'Información importante antes de reservar +',
-    'disclosure.accBody': 'El ocultado interno de cables pasa cableado de señal por el interior de paredes huecas de drywall; en paredes sólidas de concreto, ladrillo o mármol usamos anclajes de mampostería y opciones exteriores limpias. El total exacto se confirma antes de taladrar y pagas tras revisar el trabajo.',
+    'disclosure.accBody': 'Los brazos abatibles MantelMount y los televisores Samsung Frame se cotizan por separado. No vendemos soportes, pero te guiamos para comprar la base VESA ideal para tu televisor y pared. Incluye calibración con nivel y limpieza.',
 
-    'quote.kicker': 'COTIZADOR INSTANTÁNEO',
-    'quote.title': 'Arma tu presupuesto en Miami en 30 segundos.',
-    'quote.sub': 'Elige tamaño de pantalla, superficie, soporte y adicionales — envía el desglose directo por WhatsApp o SMS.',
-    'quote.s1': 'Elige Instalación Base o Combo',
-    'quote.s2': 'Tipo de Superficie',
-    'quote.s3': 'Opción de Soporte',
-    'quote.s4': 'Extras y Acabados',
+    'quote.kicker': 'COTIZADOR RÁPIDO',
+    'quote.title': 'Obtén tu estimado en un minuto.',
+    'quote.sub': 'Selecciona tamaño de pantalla o paquete, material de pared y manejo de cables — envía el resumen por WhatsApp o SMS.',
+    'quote.s1': 'Elige Tamaño de TV o Paquete de 2 TVs',
+    'quote.s2': 'Material de la Pared',
+    'quote.s3': 'Manejo de Cables',
+    'quote.s4': 'Chimenea y Opciones Extra',
     'quote.s5': 'Tus Datos y Horario',
 
-    'est.b.tv65': 'Instalación de TV (hasta 65")',
-    'est.b.tvOver65': 'Instalación de TV (más de 65")',
-    'est.b.b99': '1 TV Todo Incluido (≤65" + Soporte Fijo + Cables en Drywall)',
-    'est.b.b140': 'Combo 2 TVs en Drywall (≤65" c/u + Cables Ocultos)',
-    'est.b.b150': '1 TV Grande Todo Incluido (>65" + Soporte Fijo Grande + Drywall)',
-    'est.b.b180': 'Combo 2 TVs Grandes (>65" c/u + Cables Ocultos)',
-    'est.b.ps5': 'Solo Instalación de PS5 en Pared',
+    'est.quoteWord': 'Cotizar',
+    'est.b.tv55': 'TV hasta 55 pulgadas',
+    'est.b.tvOver55': 'TV mayor a 55 pulgadas (Manejo 2 personas)',
+    'est.b.p199': '2 TVs hasta 55" máx. c/u (drywall)',
+    'est.b.p230': '1 TV ≤55" + 1 TV ≤70" (drywall)',
+    'est.b.p260': '2 TVs hasta 70" máx. c/u (drywall)',
+    'est.b.custom': 'Samsung Frame TV / Brazo MantelMount',
+    'est.pkgCondWarn': 'Aviso: Los paquetes de 2 TVs ($199/$230/$260) aplican solo a paredes de drywall sin chimenea; muros duros o chimenea ajustan el presupuesto final.',
 
-    'est.w.drywall': 'Drywall con vigas (Permite cables ocultos)',
-    'est.w.masonry': 'Concreto / Ladrillo / Cerámica (Anclaje pesado)',
-    'est.w.fireplace': 'Mármol / Sobre Chimenea',
-    'est.w.hintMasonry': 'Nota: En concreto, ladrillo o mármol no se pasan cables por dentro sin picar pared; desactivamos las opciones internas de drywall.',
-    'est.w.hintBundleMasonry': 'Aviso: Los combos con cables ocultos son solo para drywall hueco. Cambia superficie a Drywall o elige Instalación Estándar ($65 / $85) para concreto/mármol.',
+    'est.w.drywall': 'Drywall (Sin cargo extra)',
+    'est.w.hardwall': 'Ladrillo, Piedra, Cerámica, Concreto o Metal',
+    'est.w.hintHardwall': 'Nota: El paso interno en drywall ($70) y el kit empotrado ($250) requieren drywall hueco; en muro sólido puedes usar canaleta exterior ($40/tramo).',
 
-    'est.bracketIncluded': 'Tu combo todo incluido ya trae soporte fijo a $0.',
-    'est.bracketPs5': 'La instalación de PS5 en pared no requiere soporte adicional de televisor.',
-    'est.br.own': 'Ya tengo mi propio soporte',
-    'est.br.included': 'Soporte fijo (Incluido en el Combo)',
-    'est.br.assemble': 'Armar mi soporte articulado',
-    'est.br.fixed70': 'Soporte fijo (hasta 70")',
-    'est.br.motion70': 'Soporte articulado (hasta 70")',
-    'est.br.fixed100': 'Soporte fijo grande (hasta 100")',
-    'est.br.motion100': 'Soporte articulado grande (hasta 100")',
+    'est.c.none': 'Ninguno (Amarres ordenados estándar)',
+    'est.c.raceway': 'Canaleta exterior (por tramo)',
+    'est.c.inwallDrywall': 'Cables dentro de pared (solo drywall)',
+    'est.c.inwallKit': 'Kit empotrado con instalación (por kit)',
 
-    'est.ad.hideTv': 'Ocultar cables de TV en pared (solo drywall)',
-    'est.ad.soundbar': 'Instalación de barra de sonido (Soundbar)',
-    'est.ad.hideSb': 'Ocultar cables de barra de sonido (drywall)',
-    'est.ad.led': 'Luces LED de colores + instalación (≤80")',
-    'est.ad.ps5': 'Agregar montaje de PS5 en pared',
-    'est.ad.uninstall': 'Desinstalar televisor anterior',
-    'est.ad.twoTech': 'Solicitar 2do Técnico para TV de 70"+ ($0 si ayudas a levantar)',
+    'est.ad.fireplace': 'Montar sobre chimenea (revisión térmica)',
+    'est.ad.bracketAdvice': 'Necesito ayuda eligiendo soporte TV',
+    'est.ad.freeNote': 'Incluido ($0)',
+    'est.ad.soundbar': 'Agregar instalación de Soundbar',
+    'est.ad.ps5Led': 'Agregar PS5 en pared o luces LED',
 
     'quote.f.name': 'Nombre Completo',
     'quote.f.namePh': 'ej. Carlos Méndez',
@@ -481,24 +462,26 @@ const I18N = {
     'quote.win.tomPm': 'Mañana Tarde (1 PM - 6 PM)',
     'quote.win.week': 'Esta Semana',
     'quote.f.line': 'Enviar Solicitud a Línea',
-    'quote.f.notes': 'Notas Opcionales (pulgadas exactas, toma eléctrica, COI de edificio, repisas)',
-    'quote.f.notesPh': 'ej. TV Samsung 75" en Brickell, pared de concreto',
+    'quote.f.notes': 'Notas Opcionales (pulgadas, modelo de base, COI edificio, tareas extras)',
+    'quote.f.notesPh': 'ej. TV 65" + barra de sonido en Brickell, pared de concreto',
 
-    'ticket.kicker': 'RESUMEN EN VIVO',
-    'ticket.totalLabel': 'Total Estimado',
-    'ticket.disclaimer': 'Precio exacto confirmado antes de iniciar. Pagas al revisar nivelación y terminado.',
+    'ticket.kicker': 'RESUMEN DEL ESTIMADO',
+    'ticket.totalLabel': 'Estimado Inicial',
+    'ticket.disclaimer': 'Confirmamos el total exacto antes de comenzar cualquier perforación. No incluye el soporte.',
     'ticket.waBtn': 'Enviar Presupuesto por WhatsApp',
     'ticket.smsBtn': 'Enviar SMS',
     'ticket.copyBtn': 'Copiar Resumen',
     'ticket.callBtn': '¿Prefieres llamar?',
-    'ticket.wallLabel': 'Superficie',
-    'ticket.bracketLabel': 'Soporte',
-    'ticket.includedTag': 'Incluido',
+    'ticket.wallLabel': 'Pared',
+    'ticket.cableLabel': 'Cables',
+    'ticket.fromPrefix': 'Desde',
+    'ticket.customTotal': 'A Cotizar',
+    'ticket.plusCustomQuote': '+ extras a cotizar',
     'ticket.copiedToast': 'Presupuesto copiado al portapapeles',
 
     'work.kicker': 'PORTAFOLIO EN MIAMI',
     'work.title': 'Líneas limpias, bases a nivel y cero cables sueltos.',
-    'work.sub': 'Trabajos reales publicados en @yhchandymaxsolutions junto a montajes de precisión. Haz clic en cualquier foto para ampliarla.',
+    'work.sub': 'Trabajos reales publicados en @yhchandymaxsolutions junto a montajes de precisión. Haz clic para ampliar cualquier foto.',
     'work.igCta': 'Seguir a @yhchandymaxsolutions',
     'work.f.all': 'Todos',
     'work.f.real': 'Instalaciones Reales',
@@ -508,7 +491,7 @@ const I18N = {
     'work.badgeSetup': 'Setup Gamer',
     'work.badgeHardware': 'Herrajes Pro',
     'work.g1.title': 'Pared de Mármol y Chimenea Lineal',
-    'work.g1.sub': 'Calibración al ras sobre zona de calor',
+    'work.g1.sub': 'Altura calibrada sobre área de calor',
     'work.g2.title': 'TV + Soundbar + LED Rojo',
     'work.g2.sub': 'Cables ocultos en drywall sobre tomas',
     'work.g3.title': 'Drywall Sin Cables + Luz LED Azul',
@@ -517,30 +500,30 @@ const I18N = {
     'work.g4.sub': 'Anclaje preciso en pared de concreto',
     'work.g5.title': 'TV + PS5 y Soundbar en Pared',
     'work.g5.sub': 'Espacio térmico libre y HDMI oculto',
-    'work.g6.title': 'Soportes, Anclajes y Placas de Paso',
-    'work.g6.sub': 'Equipamiento listo en nuestro vehículo',
+    'work.g6.title': 'Nivelación, Anclajes y Kits de Cable',
+    'work.g6.sub': 'Herramientas para drywall, ladrillo y concreto',
 
     'process.kicker': 'CÓMO FUNCIONA',
     'process.title': 'Cuatro pasos claros de la cotización a tu pared lista.',
-    'process.sub': 'La mayoría de las visitas de un televisor terminan en 45 a 90 minutos sin dejar suciedad.',
-    'process.s1.t': 'Envía Medida y Pared',
-    'process.s1.d': 'Configura el cotizador o mándanos una foto de tu pared por WhatsApp o mensaje de texto.',
-    'process.s2.t': 'Confirmamos Hora y Base',
-    'process.s2.d': 'Acordamos la ventana de llegada y confirmamos si ya tienes base o llevamos una de nuestra unidad.',
-    'process.s3.t': 'Nivelación y Anclaje',
-    'process.s3.d': 'Fijación firme en vigas o concreto, cables ocultos en drywall cuando aplica y aspirado de polvo.',
-    'process.s4.t': 'Revisión y Pago',
-    'process.s4.d': 'Pruebas inclinación/giro, revisas simetría a ojo y cancelas únicamente al aprobar el resultado.',
+    'process.sub': 'Hasta 55" toma de 45 a 75 min; pantallas más grandes 60–90 min con limpieza incluida.',
+    'process.s1.t': 'Elige Tamaño y Pared',
+    'process.s1.d': 'Escoge TV hasta 55", más de 55" o paquete de 2 TVs, junto al tipo de muro y ocultado de cables.',
+    'process.s2.t': 'Confirmamos Base y Horario',
+    'process.s2.d': 'Confirmamos tarifa inicial, verificamos compatibilidad VESA de tu soporte y apartamos tu turno.',
+    'process.s3.t': 'Nivel, Anclaje y Cables',
+    'process.s3.d': 'Fijación real sobre vigas o concreto, canaleta u ocultado interno y aspirado limpio.',
+    'process.s4.t': 'Revisión y Garantía',
+    'process.s4.d': 'Verificas nivel láser, inclinación y acabado final respaldados por garantía de instalación.',
 
-    'handyman.kicker': 'EXTRAS HANDYMAX',
+    'handyman.kicker': 'INSTALACIONES DEL HOGAR',
     'handyman.title': 'Agrega otros montajes en casa en la misma visita.',
-    'handyman.sub': '¿Ya agendas tu TV? Añade cualquiera de estas tareas a las notas sin pagar un segundo viaje.',
+    'handyman.sub': '¿Ya agendas tu TV? Añade cualquiera de estas tareas a tus notas sin pagar doble viaje.',
     'handyman.h1.t': 'Repisas Flotantes y Carpintería',
-    'handyman.h1.d': 'Instalación nivelada de repisas para consolas, decodificadores y detalles decorativos.',
-    'handyman.h2.t': 'Espejos Pesados y Cuadros',
-    'handyman.h2.d': 'Anclaje seguro con guías de nivel láser para espejos de gran formato y galerías de marcos.',
-    'handyman.h3.t': 'Cortineros, Persianas y Muebles',
-    'handyman.h3.d': 'Perforación en concreto para rieles de cortina, persianas blackout y armado de consolas multimedia.',
+    'handyman.h1.d': 'Instalación nivelada de repisas multimedia, gabinetes de pared y detalles bajo tu televisor.',
+    'handyman.h2.t': 'Espejos, Cuadros y Cortinas',
+    'handyman.h2.d': 'Espejos pesados, galerías de marcos, persianas y cortineros perforados con nivel láser.',
+    'handyman.h3.t': 'Muebles y Pantallas Comerciales',
+    'handyman.h3.d': 'Armado de consolas, escritorios y montaje comercial para oficinas y salas de reuniones.',
     'handyman.addBtn': '+ Agregar a notas de cotización',
     'handyman.addedToast': 'Agregado a notas',
 
@@ -557,22 +540,22 @@ const I18N = {
     'areas.citySelectedToast': 'Zona cargada en el cotizador',
 
     'faq.kicker': 'ANTES DE RESERVAR',
-    'faq.title': 'Preguntas frecuentes.',
-    'faq.sub': 'Respuestas directas sobre soportes, paredes de concreto, cables ocultos y precios.',
-    'faq.q1': '¿Necesito comprar el soporte de TV antes de la cita?',
-    'faq.a1': 'No hace falta. Llevamos bases fijas hasta 70" ($35), articuladas hasta 70" ($60), fijas grandes hasta 100" ($65) y articuladas grandes hasta 100" ($85) en el camión. Si ya tienes tu soporte, la mano de obra parte en $65 (hasta 65") u $85 (más de 65"), o $20 por armar base articulada.',
-    'faq.q2': '¿Se pueden ocultar cables por dentro en paredes de concreto o mármol?',
-    'faq.a2': 'El paso interno de cables ($30 por TV o barra) funciona dentro de paredes huecas de drywall. En paredes sólidas de concreto, ladrillo o mármol fijamos con taquetes de mampostería y te orientamos sobre canaletas o muebles.',
-    'faq.q3': '¿Cómo funciona el cargo de $80 de 2do técnico en TVs de 70"+?',
-    'faq.a3': 'Televisores de 70 pulgadas o más requieren dos personas para subirlos al soporte con total seguridad. Si tú o alguien presente ayuda en ese levantamiento breve, no hay cargo ($0). Si prefieres que enviemos un 2do técnico, cuesta $80.',
-    'faq.q4': '¿Instalan PS5 en la pared y luces LED detrás del televisor?',
-    'faq.a4': '¡Sí! Montar el PlayStation 5 en pared cuesta $60 y las luces LED de colores instaladas (hasta 80") cuestan $30 al sumarlas en tu visita.',
-    'faq.q5': '¿En qué idiomas atiende el equipo?',
-    'faq.a5': 'Hablamos Español, English y Português — facilitando la coordinación en hogares, condominios y administraciones de Miami-Dade y Broward.',
-    'faq.q6': '¿Desinstalan un televisor viejo si lo necesito cambiar?',
-    'faq.a6': 'Sí, desinstalamos televisores y bases existentes por $30 cada unidad.',
-    'faq.q7': '¿Tienen disponibilidad para el mismo día y garantía?',
-    'faq.a7': 'Sí, ofrecemos turnos para el mismo día o día siguiente según agenda, y siempre revisas nivel, sujeción y estética antes de realizar el pago.',
+    'faq.title': 'Preguntas frecuentes antes de agendar.',
+    'faq.sub': 'Respuestas directas sobre soportes, ocultado de cables, paredes duras y garantía.',
+    'faq.q1': '¿Ustedes traen el soporte o bracket del televisor?',
+    'faq.a1': 'Los precios no incluyen la base ni vendemos soportes. Te ayudamos a elegir el soporte fijo, inclinable o articulado VESA ideal para tu TV y muro, e instalamos el que adquieras.',
+    'faq.q2': '¿Ocultan los cables y cuánto cuesta?',
+    'faq.a2': 'Sí. Canaleta exterior estética vale $40 por tramo, paso interno en drywall vale $70 por tramo y el kit completo de cable oculto instalado vale $250 por kit.',
+    'faq.q3': '¿Cuánto tarda una instalación?',
+    'faq.a3': 'Pantallas hasta 55" suelen tomar de 45 a 75 minutos y mayores de 55" entre 60 y 90 minutos (paquetes de 2 TVs toman de 90 a 150 minutos).',
+    'faq.q4': '¿Qué pasa si mi pared es de ladrillo, concreto, piedra, tile o metal?',
+    'faq.a4': 'El drywall no tiene recargo ($0). Muros duros de ladrillo, piedra, cerámica, concreto o metal parten con $25 adicionales por brocas y taquetes de mampostería.',
+    'faq.q5': '¿Montan sobre chimenea o trabajan Samsung Frame y MantelMount?',
+    'faq.a5': 'Sí. Sobre chimenea parte desde $25 extras verificando distancia térmica. Samsung Frame TV y brazos abatibles MantelMount se cotizan de forma personalizada.',
+    'faq.q6': '¿En qué idiomas atiende el equipo?',
+    'faq.a6': 'Hablamos Español, English y Português para coordinar fácilmente en casas, apartamentos y recepciones de Miami-Dade y Broward.',
+    'faq.q7': '¿Tienen garantía y citas para el mismo día?',
+    'faq.a7': 'Sí — cada trabajo cuenta con garantía de mano de obra, calibración láser y limpieza, con turnos el mismo día o día siguiente según agenda.',
 
     'hours.kicker': 'HORARIO DE DESPACHO (MIAMI)',
     'hours.title': 'Horario semanal de instalaciones.',
@@ -592,7 +575,7 @@ const I18N = {
     'final.sub': 'Llámanos, envía SMS o manda tu resumen de WhatsApp en Español, English o Português para apartar tu turno en Miami-Dade o Broward.',
     'final.calcBtn': 'Abrir Cotizador',
 
-    'footer.about': 'Montaje profesional de TV, cables ocultos en drywall, barras de sonido, luces LED, PS5 en pared e instalaciones del hogar en Miami-Dade y Broward.',
+    'footer.about': 'Montaje de TV, ocultado de cables (canaleta y paso en drywall), instalaciones sobre chimenea, soundbars, PS5 y trabajos del hogar en Miami-Dade y Broward.',
     'footer.contactTitle': 'Contacto Directo',
     'footer.linksTitle': 'Secciones',
     'footer.legalTitle': 'Políticas y Legal',
@@ -619,8 +602,8 @@ const I18N = {
 
     'hero.eyebrow': 'MIAMI-DADE E BROWARD · EN / ES / PT',
     'hero.title': 'Instalação de TV e Casa Sempre no Nível.',
-    'hero.lead': 'Fixação real em vigas, concreto ou mármore — sem atalhos no drywall. Suportes no veículo até 100", cabos embutidos na parede e preços transparentes em Miami.',
-    'hero.priceNote': 'Instalação padrão desde $65 · Combos completos desde $99',
+    'hero.lead': 'Fixação em vigas reais, concreto, tijolo, pedra ou mármore — sem improvisos em drywall. Passagem limpa de cabos, equipe dupla em telas grandes e valores transparentes em Miami.',
+    'hero.priceNote': 'A partir de $110 por TV padrão · Pacotes de 2 TVs a partir de $199',
     'hero.ctaEstimate': 'Simular e Agendar',
     'hero.ctaWhatsapp': 'WhatsApp Agora',
     'hero.insetTitle': 'Trabalhos Reais em Miami',
@@ -629,127 +612,117 @@ const I18N = {
     'trust.llcTitle': 'Empresa Ativa na Flórida',
     'trust.igTitle': 'Portfólio Real',
     'trust.igSub': 'Serviços reais no @yhchandymaxsolutions',
-    'trust.bracketsTitle': 'Suportes no Veículo',
-    'trust.bracketsSub': 'Fixos e articulados até 100" na hora',
+    'trust.handlingTitle': '2 Técnicos (>55")',
+    'trust.handlingSub': 'Manuseio seguro para telas grandes',
     'trust.langsTitle': 'Equipe EN · ES · PT',
     'trust.langsSub': 'Atendimento em Português, English e Español',
 
     'services.kicker': 'O QUE INSTALAMOS',
     'services.title': 'Parede impecável. Zero improvisos.',
-    'services.sub': 'Preparados para casas e condomínios no sul da Flórida — drywall com vigas, concreto, tijolo, porcelanato e mármore.',
-    'services.c1.tag': 'Desde $65',
-    'services.c1.title': 'Montagem de TV (32"–100")',
-    'services.c1.desc': 'Alinhamento a laser em vigas ou buchas para alvenaria. Até 65" ($65) ou telas acima de 65" ($85).',
-    'services.c2.title': 'Cabos Ocultos na Parede',
-    'services.c2.desc': 'Passagem limpa de HDMI e cabos por dentro do drywall oco sem fios pendurados.',
-    'services.c3.tag': '$30 cada',
-    'services.c3.title': 'Soundbars e Luzes LED',
-    'services.c3.desc': 'Alinhamento central de soundbar, cabos ocultos e iluminação LED traseira colorida até 80".',
-    'services.c4.title': 'PS5 Fixado na Parede',
-    'services.c4.desc': 'Suporte vertical para PlayStation 5 ao lado da TV com ventilação livre e cabos organizados.',
-    'services.c5.tag': 'Toda Superfície',
-    'services.c5.title': 'Concreto, Tijolo, Tile e Mármore',
-    'services.c5.desc': 'Perfuração técnica em concreto de condomínio e altura segura sobre lareiras.',
-    'services.c6.title': 'Suportes Prontos na Visita',
-    'services.c6.desc': 'Sem dúvida sobre medida VESA. Levamos suportes fixos e articulados reforçados direto até você.',
+    'services.sub': 'Preparados para casas e condomínios no sul da Flórida — drywall, tijolo, pedra, porcelanato, concreto, metal e paredes com lareira.',
+    'services.c1.tag': 'Desde $110',
+    'services.c1.title': 'Montagem de TV (32"–85"+)',
+    'services.c1.desc': 'Até 55" a partir de $110 (drywall sem taxa extra) ou acima de 55" desde $150 com manuseio duplo e nivelamento a laser.',
+    'services.c2.tag': 'Desde $40',
+    'services.c2.title': 'Ocultamento de Cabos',
+    'services.c2.desc': 'Canaleta discreta ($40/trecho), passagem interna em drywall ($70/trecho) ou kit elétrico embutido completo ($250/kit).',
+    'services.c3.tag': '+$25 extra',
+    'services.c3.title': 'Lareiras e Paredes Maciças',
+    'services.c3.desc': 'Altura segura sobre lareira ($25+ extra) e buchas pesadas para tijolo, pedra, porcelanato, concreto ou metal ($25+ extra).',
+    'services.c4.tag': 'Sob Consulta',
+    'services.c4.title': 'Samsung Frame e MantelMount',
+    'services.c4.desc': 'Montagem rente da Samsung Frame com One Connect Box, Modo Arte e suportes retráteis MantelMount orçados separadamente.',
+    'services.c5.tag': 'Mesma Visita',
+    'services.c5.title': 'Soundbars, PS5 e Fitas LED',
+    'services.c5.desc': 'Soundbars alinhadas, PS5 montado na parede e iluminação LED traseira colorida instalados na mesma visita.',
+    'services.c6.tag': 'Guia VESA',
+    'services.c6.title': 'Orientação de Suporte',
+    'services.c6.desc': 'Valores não incluem o suporte. Ajudamos a escolher o suporte fixo, inclinável ou articulado VESA correto para sua TV e parede.',
 
-    'pricing.kicker': 'TABELA TRANSPARENTE',
-    'pricing.title': 'Valores diretos, combos e zero surpresas.',
-    'pricing.sub': 'Toque em qualquer serviço ou combo para preencher a calculadora ao vivo.',
-    'pricing.t1.title': 'Instalação de TV até 65"',
-    'pricing.t1.cap': 'Use seu suporte ou adicione um',
-    'pricing.perTv': 'mão de obra',
-    'pricing.t1.f1': 'Nível a laser e fixação em viga ou concreto',
-    'pricing.t1.f2': 'Montagem dos trilhos e trava de segurança',
-    'pricing.t1.f3': 'Limpeza do local após concluir',
+    'pricing.kicker': 'PREÇOS DIRETOS',
+    'pricing.title': 'Escolha o tamanho da TV ou pacote para 2 TVs em segundos.',
+    'pricing.sub': 'Toque em qualquer serviço ou pacote abaixo para preencher a calculadora ao vivo.',
+    'pricing.fromLabel': 'Desde',
+    'pricing.perTv': 'por TV',
+    'pricing.t1.title': 'TV até 55 polegadas',
+    'pricing.t1.cap': '45 a 75 min · Suporte não incluído',
+    'pricing.t1.f1': 'Nivelamento a laser e fixação em vigas',
+    'pricing.t1.f2': 'Trava de segurança e limpeza do local',
+    'pricing.t1.f3': 'Instalação em drywall sem taxa extra',
     'pricing.selectBtn': 'Selecionar na Calculadora',
     'pricing.mostBooked': 'Mais Pedido',
-    'pricing.t2.title': 'Instalação de TV acima de 65"',
-    'pricing.t2.cap': 'Telas grandes de 66" a 100"',
-    'pricing.t2.f1': 'Ancoragem reforçada para telas pesadas',
-    'pricing.t2.f2': '1 técnico + auxílio do cliente OU 2º técnico (+$80)',
-    'pricing.t2.f3': 'Alinhamento fino e vistoria final',
-    'pricing.t3.title': 'Instalação de PS5 na Parede',
-    'pricing.t3.cap': 'Avulso ou junto com sua TV',
-    'pricing.perUnit': 'unidade',
-    'pricing.t3.f1': 'Montagem vertical rente com respiro térmico',
-    'pricing.t3.f2': 'Fixação firme em drywall ou concreto',
-    'pricing.t3.f3': 'Organização limpa de HDMI e energia',
-    'pricing.loadBundle': 'Usar Combo $99',
-    'pricing.loadBundle140': 'Usar Combo $140',
-    'pricing.loadBundle150': 'Usar Combo $150',
-    'pricing.loadBundle180': 'Usar Combo $180',
+    'pricing.t2.title': 'TV acima de 55 polegadas',
+    'pricing.t2.cap': '60 a 90 min · Suporte não incluído',
+    'pricing.t2.f1': 'Manuseio em dupla para telas grandes',
+    'pricing.t2.f2': 'Ancoragem nivelada e segura em vigas',
+    'pricing.t2.f3': 'Instalação em drywall sem taxa extra',
+    'pricing.t3.title': 'Frame TV e MantelMount',
+    'pricing.t3.cap': 'Sistemas especiais orçados à parte',
+    'pricing.customWord': 'Sob Consulta',
+    'pricing.t3.f1': 'Samsung Frame rente e ajuste Modo Arte',
+    'pricing.t3.f2': 'Planejamento oculto da caixa One Connect',
+    'pricing.t3.f3': 'Calibração de suporte articulado MantelMount',
+    'pricing.loadPkg199': 'Selecionar Pacote $199',
+    'pricing.loadPkg230': 'Selecionar Pacote $230',
+    'pricing.loadPkg260': 'Selecionar Pacote $260',
 
-    'bundles.badge': 'Combos em Drywall · Sujeito à Disponibilidade',
-    'bundles.title': 'Pacotes Completos e Multi-TV',
-    'bundles.sub': 'Preços promocionais com cabos ocultos válidos para parede drywall oca. Confirmados no agendamento.',
-    'bundles.b1.title': '1 TV Completa (≤65")',
-    'bundles.b1.desc': 'Instalação até 65" + Suporte fixo incluído + Cabos ocultos em drywall',
-    'bundles.b2.title': 'Combo 2 TVs Drywall (≤65")',
-    'bundles.b2.desc': '2 instalações até 65" + Cabos ocultos em drywall (com seus suportes ou extras)',
-    'bundles.b3.title': '1 TV Grande Completa (>65")',
-    'bundles.b3.desc': 'Instalação acima de 65" + Suporte fixo grande incluído + Cabos ocultos drywall',
-    'bundles.b4.title': 'Combo 2 TVs Grandes (>65")',
-    'bundles.b4.desc': '2 instalações acima de 65" + Cabos ocultos drywall (com seus suportes ou extras)',
+    'bundles.badge': 'Pacotes 2 TVs · Mesma Visita e Endereço',
+    'bundles.title': 'Pacotes Multi-TV (Só Drywall · Não Sobre Lareira)',
+    'bundles.sub': 'Visita típica de 90 a 150 min. Suportes não incluídos. Valor exato depende da parede e suporte.',
+    'bundles.b1.title': '2 TVs até 55" máx. cada',
+    'bundles.b1.desc': 'Mesma visita e endereço · só drywall · sem lareira · cerca de 90–120 min',
+    'bundles.b2.title': '1 TV ≤55" + 1 TV ≤70" máx.',
+    'bundles.b2.desc': 'Mesma visita e endereço · só drywall · sem lareira · tamanhos mistos',
+    'bundles.b3.title': '2 TVs até 70" máx. cada',
+    'bundles.b3.desc': 'Mesma visita e endereço · só drywall · sem lareira · inclui manuseio em dupla',
 
-    'rates.bracketsTitle': 'Suportes e Ferragens',
-    'rates.r1': 'Montar suporte articulado do cliente',
-    'rates.r2': 'Suporte fixo (até 70")',
-    'rates.r3': 'Suporte articulado full-motion (até 70")',
-    'rates.r4': 'Suporte fixo pesado (até 100")',
-    'rates.r5': 'Suporte articulado pesado (até 100")',
-    'rates.addonsTitle': 'Adicionais e Acabamento',
-    'rates.a1': 'Ocultar cabos da TV na parede (só drywall)',
-    'rates.a2': 'Instalação de soundbar na parede',
-    'rates.a3': 'Ocultar cabos da soundbar (só drywall)',
-    'rates.a4': 'Fita LED colorida instalada (até 80")',
-    'rates.a5': 'Desinstalar uma TV existente',
+    'rates.wallTitle': 'Superfícies de Parede e Lareira',
+    'rates.w1': 'Drywall padrão (vigas de madeira ou metal)',
+    'rates.free': 'Sem taxa extra',
+    'rates.w2': 'Sobre lareira (checagem térmica e cabos)',
+    'rates.w3': 'Parede de tijolo, pedra, cerâmica, concreto ou metal',
+    'rates.addonsTitle': 'Opções de Acabamento de Cabos',
+    'rates.a1': 'Canaleta externa aparente (surface raceway)',
+    'rates.a2': 'Passagem interna de cabos (só drywall)',
+    'rates.a3': 'Kit embutido completo com instalação',
 
-    'disclosure.title': 'Regra Transparente para TVs 70"+ — Evite a Taxa de $80',
-    'disclosure.text': 'TVs de 70" ou maiores exigem duas pessoas para erguer com segurança até o suporte. Caso peça um 2º técnico da YHC, aplica-se a taxa de $80 — 100% evitável ($0) se você ou alguém no local puder ajudar a levantar durante esse minuto.',
+    'disclosure.title': 'Valores Iniciais Claros · Suporte Não Incluído',
+    'disclosure.text': 'Os valores mostrados são iniciais — o preço final depende da complexidade, tipo de parede e suporte instalado. Confirmamos tudo antes de iniciar.',
     'disclosure.accTitle': 'Saiba antes de agendar +',
-    'disclosure.accBody': 'Cabos ocultos passam por cavidades ocas de drywall; paredes maciças de concreto, tijolo ou mármore usam fixação de alvenaria e alternativas aparentes organizadas. O total é confirmado antes da furação e você paga após conferência.',
+    'disclosure.accBody': 'Suportes retráteis MantelMount e Samsung Frame TV são orçados separadamente. Não vendemos suportes, mas orientamos na escolha do modelo VESA certo. Toda visita inclui nivelamento, fixação segura e limpeza.',
 
-    'quote.kicker': 'ORÇAMENTO INSTANTÂNEO',
-    'quote.title': 'Calcule seu serviço em Miami em 30 segundos.',
-    'quote.sub': 'Escolha o tamanho da TV, tipo de parede, suporte e extras — envie o resumo direto por WhatsApp ou SMS.',
-    'quote.s1': 'Escolha a Instalação ou Combo',
-    'quote.s2': 'Tipo de Parede',
-    'quote.s3': 'Opção de Suporte',
-    'quote.s4': 'Adicionais e Acabamentos',
+    'quote.kicker': 'ORÇAMENTO RÁPIDO',
+    'quote.title': 'Simule o valor do seu serviço em um minuto.',
+    'quote.sub': 'Escolha o tamanho da TV ou pacote, material da parede e acabamento dos cabos — envie direto por WhatsApp ou SMS.',
+    'quote.s1': 'Escolha Tamanho da TV ou Pacote de 2 TVs',
+    'quote.s2': 'Material da Parede',
+    'quote.s3': 'Ocultamento de Cabos',
+    'quote.s4': 'Lareira e Extras',
     'quote.s5': 'Seus Dados e Horário',
 
-    'est.b.tv65': 'Instalação de TV (até 65")',
-    'est.b.tvOver65': 'Instalação de TV (acima de 65")',
-    'est.b.b99': '1 TV Completa (≤65" + Suporte Fixo + Cabos em Drywall)',
-    'est.b.b140': 'Combo 2 TVs Drywall (≤65" cada + Cabos Ocultos)',
-    'est.b.b150': '1 TV Grande Completa (>65" + Suporte Fixo Grande + Drywall)',
-    'est.b.b180': 'Combo 2 TVs Grandes (>65" cada + Cabos Ocultos)',
-    'est.b.ps5': 'Apenas Instalação de PS5 na Parede',
+    'est.quoteWord': 'Orçar',
+    'est.b.tv55': 'TV até 55 polegadas',
+    'est.b.tvOver55': 'TV acima de 55 polegadas (2 técnicos)',
+    'est.b.p199': '2 TVs até 55" máx. cada (drywall)',
+    'est.b.p230': '1 TV ≤55" + 1 TV ≤70" (drywall)',
+    'est.b.p260': '2 TVs até 70" máx. cada (drywall)',
+    'est.b.custom': 'Samsung Frame TV / Braço MantelMount',
+    'est.pkgCondWarn': 'Obs.: Os pacotes de 2 TVs ($199/$230/$260) valem apenas para drywall sem lareira; paredes duras ou lareira ajustam o valor final.',
 
-    'est.w.drywall': 'Drywall com vigas (Aceita cabos embutidos)',
-    'est.w.masonry': 'Concreto / Tijolo / Porcelanato',
-    'est.w.fireplace': 'Mármore / Sobre Lareira',
-    'est.w.hintMasonry': 'Obs.: Concreto, tijolo e mármore não permitem passagem interna como drywall oco; as chaves de embutimento em drywall ficam desativadas.',
-    'est.w.hintBundleMasonry': 'Aviso: Combos promocionais com cabos ocultos valem apenas para drywall oco. Volte para Drywall ou use Instalação Padrão ($65 / $85) para concreto/mármore.',
+    'est.w.drywall': 'Drywall (Sem taxa extra)',
+    'est.w.hardwall': 'Tijolo, Pedra, Cerâmica, Concreto ou Metal',
+    'est.w.hintHardwall': 'Obs.: Cabos internos ($70) e kit embutido ($250) exigem drywall oco; em alvenaria ou concreto oferecemos canaleta externa ($40/trecho).',
 
-    'est.bracketIncluded': 'O suporte fixo já está incluído por $0 no seu Combo Completo.',
-    'est.bracketPs5': 'O suporte do PS5 não utiliza suportes de TV.',
-    'est.br.own': 'Já tenho meu suporte',
-    'est.br.included': 'Suporte fixo (Incluído no Combo)',
-    'est.br.assemble': 'Montar meu suporte articulado',
-    'est.br.fixed70': 'Suporte fixo (até 70")',
-    'est.br.motion70': 'Suporte articulado (até 70")',
-    'est.br.fixed100': 'Suporte fixo grande (até 100")',
-    'est.br.motion100': 'Suporte articulado grande (até 100")',
+    'est.c.none': 'Nenhum (Organização padrão)',
+    'est.c.raceway': 'Canaleta externa (por trecho)',
+    'est.c.inwallDrywall': 'Passagem interna na parede (só drywall)',
+    'est.c.inwallKit': 'Kit embutido instalado (por kit)',
 
-    'est.ad.hideTv': 'Ocultar cabos da TV na parede (só drywall)',
-    'est.ad.soundbar': 'Instalação de soundbar na parede',
-    'est.ad.hideSb': 'Ocultar cabos da soundbar (drywall)',
-    'est.ad.led': 'Luzes LED coloridas + instalação (≤80")',
-    'est.ad.ps5': 'Adicionar PS5 na parede',
-    'est.ad.uninstall': 'Desinstalar TV antiga',
-    'est.ad.twoTech': 'Solicitar 2º Técnico para TV 70"+ ($0 se puder ajudar a erguer)',
+    'est.ad.fireplace': 'Instalar sobre lareira',
+    'est.ad.bracketAdvice': 'Preciso de ajuda para escolher o suporte',
+    'est.ad.freeNote': 'Incluído ($0)',
+    'est.ad.soundbar': 'Incluir montagem de Soundbar',
+    'est.ad.ps5Led': 'Incluir PS5 na parede ou fitas LED',
 
     'quote.f.name': 'Nome Completo',
     'quote.f.namePh': 'ex. Carlos Mendes',
@@ -761,19 +734,21 @@ const I18N = {
     'quote.win.tomPm': 'Amanhã Tarde (1 PM - 6 PM)',
     'quote.win.week': 'Esta Semana',
     'quote.f.line': 'Enviar Para Linha',
-    'quote.f.notes': 'Notas Opcionais (tamanhos, tomada, COI do prédio, prateleiras)',
-    'quote.f.notesPh': 'ex. TV Samsung 75" em Doral, parede de concreto',
+    'quote.f.notes': 'Notas Opcionais (tamanhos, modelo suporte, COI do prédio, tarefas extras)',
+    'quote.f.notesPh': 'ex. TV 65" + soundbar em Doral, parede de concreto',
 
     'ticket.kicker': 'RESUMO DO ORÇAMENTO',
-    'ticket.totalLabel': 'Total Estimado',
-    'ticket.disclaimer': 'Valor final confirmado antes de iniciar. Pague após vistoria de nível e acabamento.',
+    'ticket.totalLabel': 'Estimativa Inicial',
+    'ticket.disclaimer': 'Valor exato confirmado pela equipe antes de iniciar o serviço. Suportes não incluídos.',
     'ticket.waBtn': 'Enviar Orçamento via WhatsApp',
     'ticket.smsBtn': 'Enviar SMS',
     'ticket.copyBtn': 'Copiar Resumo',
     'ticket.callBtn': 'Prefere ligar?',
-    'ticket.wallLabel': 'Superfície',
-    'ticket.bracketLabel': 'Suporte',
-    'ticket.includedTag': 'Incluído',
+    'ticket.wallLabel': 'Parede',
+    'ticket.cableLabel': 'Cabos',
+    'ticket.fromPrefix': 'Desde',
+    'ticket.customTotal': 'Sob Consulta',
+    'ticket.plusCustomQuote': '+ itens sob consulta',
     'ticket.copiedToast': 'Orçamento copiado!',
 
     'work.kicker': 'PORTFÓLIO EM MIAMI',
@@ -797,30 +772,30 @@ const I18N = {
     'work.g4.sub': 'Fixação de precisão em parede de concreto',
     'work.g5.title': 'TV + PS5 e Soundbar na Parede',
     'work.g5.sub': 'Ventilação e HDMI bem roteados',
-    'work.g6.title': 'Suportes, Buchas e Espelhos de Passagem',
-    'work.g6.sub': 'Tudo pronto na unidade de atendimento',
+    'work.g6.title': 'Nivelamento, Buchas e Kits de Cabo',
+    'work.g6.sub': 'Ferramentas para drywall, tijolo e concreto',
 
     'process.kicker': 'COMO FUNCIONA',
     'process.title': 'Quatro passos do cálculo à parede pronta.',
-    'process.sub': 'A maioria das instalações de uma TV leva de 45 a 90 minutos, sem sujeira.',
-    'process.s1.t': 'Envie Tamanho e Parede',
-    'process.s1.d': 'Monte na calculadora ou mande foto da parede pelo WhatsApp ou SMS.',
-    'process.s2.t': 'Confirme Horário e Suporte',
-    'process.s2.d': 'Definimos a janela de chegada e confirmamos se usará suporte próprio ou nosso.',
-    'process.s3.t': 'Nível a Laser e Fixação',
-    'process.s3.d': 'Fixado em vigas ou alvenaria — cabos embutidos quando aplicável e limpeza feita.',
-    'process.s4.t': 'Conferência e Pagamento',
-    'process.s4.d': 'Teste de inclinação, simetria e acabamento antes de fechar o pagamento.',
+    'process.sub': 'Até 55" leva 45–75 min; TVs maiores 60–90 min com limpeza incluída.',
+    'process.s1.t': 'Escolha Tamanho e Parede',
+    'process.s1.d': 'Selecione até 55", acima de 55" ou pacote 2 TVs, além do tipo de parede e acabamento de cabos.',
+    'process.s2.t': 'Confirme Suporte e Horário',
+    'process.s2.d': 'Confirmamos seu valor inicial, conferimos o padrão VESA e agendamos o melhor horário.',
+    'process.s3.t': 'Nível, Fixação e Cabos',
+    'process.s3.d': 'Fixação firme em vigas ou alvenaria — canaleta ou embutimento com limpeza completa.',
+    'process.s4.t': 'Vistoria e Garantia',
+    'process.s4.d': 'Confira nível a laser, inclinação e passagem limpa de cabos com garantia de serviço.',
 
-    'handyman.kicker': 'EXTRAS HANDYMAX',
+    'handyman.kicker': 'INSTALAÇÕES NO LAR',
     'handyman.title': 'Aproveite a visita para outros serviços de parede.',
     'handyman.sub': 'Já vai montar sua TV? Toque abaixo para incluir outras tarefas sem taxa extra de deslocamento.',
-    'handyman.h1.t': 'Prateleiras Flutuantes e Nichos',
-    'handyman.h1.d': 'Prateleiras niveladas para consoles, receptores e decoração abaixo da tela.',
-    'handyman.h2.t': 'Espelhos Pesados e Quadros',
-    'handyman.h2.d': 'Fixação firme com alinhamento a laser para espelhos grandes e molduras.',
-    'handyman.h3.t': 'Varões, Cortinas e Móveis',
-    'handyman.h3.d': 'Furação em concreto para varões de cortina, persianas blackout e montagem de rack.',
+    'handyman.h1.t': 'Prateleiras e Marcenaria',
+    'handyman.h1.d': 'Prateleiras flutuantes niveladas, nichos e gabinetes alinhados abaixo da tela.',
+    'handyman.h2.t': 'Espelhos, Quadros e Cortinas',
+    'handyman.h2.d': 'Espelhos pesados, quadros, persianas e varões instalados com nível a laser.',
+    'handyman.h3.t': 'Móveis e Telas Comerciais',
+    'handyman.h3.d': 'Racks, escrivaninhas e telas comerciais para escritórios e salas de reunião.',
     'handyman.addBtn': '+ Incluir nas notas do orçamento',
     'handyman.addedToast': 'Adicionado às notas',
 
@@ -837,22 +812,22 @@ const I18N = {
     'areas.citySelectedToast': 'Área adicionada ao orçamento',
 
     'faq.kicker': 'ANTES DE AGENDAR',
-    'faq.title': 'Perguntas frequentes.',
-    'faq.sub': 'Respostas diretas sobre suportes, concreto, cabos embutidos e tarifas.',
-    'faq.q1': 'Preciso comprar meu próprio suporte antes?',
-    'faq.a1': 'Não. Levamos suportes fixos até 70" ($35), articulados até 70" ($60), fixos grandes até 100" ($65) e articulados grandes até 100" ($85) no carro. Se já tiver suporte, a instalação começa em $65 (até 65") ou $85 (acima de 65"), ou $20 para montar articulado.',
-    'faq.q2': 'Cabos podem ficar ocultos dentro de concreto ou mármore?',
-    'faq.a2': 'A passagem interna ($30 por TV ou soundbar) funciona em drywall oco. Em paredes maciças de concreto ou mármore fixamos com buchas específicas e indicamos canaletas discretas.',
-    'faq.q3': 'Como funciona a taxa de $80 para 2º técnico acima de 70"?',
-    'faq.a3': 'Telas de 70 polegadas ou mais precisam de duas pessoas para encaixar com segurança. Se você puder ajudar nesse levantamento rápido, fica $0. Se preferir um 2º técnico nosso, são $80.',
-    'faq.q4': 'Vocês instalam PS5 na parede e fitas de LED?',
-    'faq.a4': 'Sim! Fixação de PlayStation 5 na parede custa $60 e luzes LED coloridas instaladas (até 80") custam $30 na mesma visita.',
-    'faq.q5': 'Em quais idiomas a equipe atende?',
-    'faq.a5': 'Atendemos fluentemente em Português, Español e English em toda a região de Miami-Dade e Broward.',
-    'faq.q6': 'Vocês removem uma TV antiga antes de instalar a nova?',
-    'faq.a6': 'Sim, desinstalamos TV e suporte antigos por $30 cada aparelho.',
-    'faq.q7': 'Atendem no mesmo dia e há garantia no serviço?',
-    'faq.a7': 'Sim, temos horários no mesmo dia ou dia seguinte conforme agenda, e você confere o nivelamento e acabamento antes de pagar.',
+    'faq.title': 'Dúvidas comuns antes da visita.',
+    'faq.sub': 'Respostas diretas sobre suportes, ocultamento de cabos, concreto e garantia.',
+    'faq.q1': 'Vocês levam o suporte de parede da TV?',
+    'faq.a1': 'Os valores não incluem suporte e não vendemos suportes. Orientamos na compra do suporte VESA fixo, inclinável ou articulado ideal e realizamos a montagem completa.',
+    'faq.q2': 'Vocês escondem os cabos e quanto custa?',
+    'faq.a2': 'Sim. Canaleta externa custa $40 por trecho, passagem interna em drywall custa $70 por trecho e o kit completo embutido instalado custa $250 por kit.',
+    'faq.q3': 'Quanto tempo demora a instalação?',
+    'faq.a3': 'TVs até 55" levam 45 a 75 minutos e acima de 55" levam 60 a 90 minutos (pacotes de 2 TVs levam de 90 a 150 minutos).',
+    'faq.q4': 'E se a parede for de tijolo, concreto, cerâmica, pedra ou metal?',
+    'faq.a4': 'Drywall não tem taxa extra ($0). Paredes maciças começam com acréscimo de $25 para perfuração técnica e buchas especiais.',
+    'faq.q5': 'Instalam sobre lareira ou trabalham Samsung Frame e MantelMount?',
+    'faq.a5': 'Sim. Instalação sobre lareira começa com +$25 com checagem térmica. Samsung Frame e suportes retráteis MantelMount recebem orçamento sob medida.',
+    'faq.q6': 'Em quais idiomas a equipe atende?',
+    'faq.a6': 'Atendemos fluentemente em Português, Español e English em toda a região de Miami-Dade e Broward.',
+    'faq.q7': 'Há garantia de serviço e atendimento no mesmo dia?',
+    'faq.a7': 'Sim — toda instalação tem garantia de mão de obra, calibração a laser e limpeza, com encaixe no mesmo dia conforme agenda.',
 
     'hours.kicker': 'HORÁRIOS (MIAMI)',
     'hours.title': 'Agenda semanal de atendimento.',
@@ -872,7 +847,7 @@ const I18N = {
     'final.sub': 'Ligue, envie SMS ou mande o resumo do WhatsApp em Português, Español ou English para reservar seu horário.',
     'final.calcBtn': 'Abrir Orçamento',
 
-    'footer.about': 'Montagem de TV na parede, cabos ocultos em drywall, soundbars, iluminação LED, suporte PS5 e serviços Handymax em Miami-Dade e Broward.',
+    'footer.about': 'Montagem de TV na parede, acabamento de cabos (canaleta e embutimento em drywall), lareiras, soundbars, PS5 e instalações no lar em Miami-Dade e Broward.',
     'footer.contactTitle': 'Contato Direto',
     'footer.linksTitle': 'Seções',
     'footer.legalTitle': 'Políticas e Legal',
@@ -889,23 +864,23 @@ const LEGAL_COPY = {
     terms: {
       title: 'Terms & Workmanship Policy',
       paragraphs: [
-        'YHC HANDYMAX SOLUTIONS LLC (Florida Document #L24000195734) provides transparent upfront pricing prior to drilling or mounting.',
-        'All installations include laser alignment, structural stud or masonry anchoring verification, hardware safety-lock testing, and debris cleanup before final settlement.',
-        'Promotional bundles ($99 / $140 / $150 / $180) apply to standard hollow drywall cord concealment and depend on daily schedule availability.'
+        'YHC HANDYMAX SOLUTIONS LLC (Florida Document #L24000195734) provides clear starting rates confirmed by our team prior to drilling or mounting.',
+        'All installations include laser-level alignment, structural stud or masonry anchoring, safety-lock verification, basic cleanup, and a workmanship warranty.',
+        'Two-TV value packages ($199 / $230 / $260) apply to same-visit, same-address standard drywall setups not over a fireplace; brackets are excluded unless purchased separately by the client.'
       ]
     },
     privacy: {
       title: 'Privacy Notice',
       paragraphs: [
-        'Information you type in our estimator is processed locally in your browser purely to build your SMS, WhatsApp, or copied estimate.',
+        'Information you type in our estimator is processed locally in your browser purely to build your SMS, WhatsApp, or copied quote.',
         'We do not run third-party advertising trackers or store credit card details on this site.'
       ]
     },
     safety: {
       title: 'Wall & Safety Guidelines',
       paragraphs: [
-        'TVs 70" and larger safely require two people to lift onto the mounted bracket. Homeowners may assist during lifting to waive the $80 2nd-technician dispatch fee.',
-        'Internal cord concealment is engineered exclusively for standard hollow drywall framing and never runs through solid concrete, brick, marble, or fireplace flues.'
+        'Oversized TVs over 55 inches receive two-person handling for safe lifting onto the bracket.',
+        'In-wall cable routing ($70/run) and complete in-wall power/AV kits ($250/kit) are engineered exclusively for hollow drywall cavities; hard surfaces (brick, stone, tile, concrete, metal) use heavy anchors and clean surface raceway options ($40/run).'
       ]
     }
   },
@@ -913,23 +888,23 @@ const LEGAL_COPY = {
     terms: {
       title: 'Términos y Garantía de Trabajo',
       paragraphs: [
-        'YHC HANDYMAX SOLUTIONS LLC (Registro Activo en Florida #L24000195734) confirma siempre el total exacto antes de comenzar cualquier perforación.',
-        'Cada instalación incluye nivelación láser, comprobación en vigas o concreto, ajuste de seguridad y limpieza básica antes de aprobar y pagar el trabajo.',
-        'Los combos promocionales ($99 / $140 / $150 / $180) cubren cables ocultos en pared hueca de drywall y dependen de disponibilidad.'
+        'YHC HANDYMAX SOLUTIONS LLC (Registro Activo en Florida #L24000195734) confirma siempre el precio exacto antes de comenzar a perforar.',
+        'Cada instalación incluye nivelación láser, comprobación en vigas o mampostería, ajuste de seguridad, limpieza básica y garantía de mano de obra.',
+        'Los paquetes de 2 TVs ($199 / $230 / $260) aplican en la misma visita y dirección en pared drywall sin chimenea; el soporte no está incluido en la tarifa.'
       ]
     },
     privacy: {
       title: 'Aviso de Privacidad',
       paragraphs: [
-        'Los datos que ingresas en la calculadora se procesan localmente en tu navegador únicamente para generar tu mensaje de WhatsApp, SMS o copia.',
-        'No guardamos tarjetas de crédito ni vendemos datos personales a terceros.'
+        'Los datos que ingresas en la calculadora se procesan localmente en tu navegador únicamente para generar tu resumen de WhatsApp, SMS o copia.',
+        'No almacenamos tarjetas ni compartimos datos personales con terceros.'
       ]
     },
     safety: {
       title: 'Guía de Paredes y Seguridad',
       paragraphs: [
-        'Las pantallas de 70" o más exigen dos personas para levantarse con seguridad hacia la base. Si ayudas en ese paso breve, ahorras el cargo de $80 por 2do técnico.',
-        'El ocultado interno aplica únicamente a paredes de drywall hueco; en concreto o mármol se emplean anclajes de mampostería sin perforación interna de ductos.'
+        'Televisores mayores de 55" cuentan con manejo entre dos personas para subir la pantalla con total seguridad.',
+        'El ocultado interno en pared ($70/tramo) y los kits empotrados ($250/kit) aplican exclusivamente a paredes de drywall hueco; ladrillo, concreto, piedra o cerámica usan canaletas exteriores ($40/tramo).'
       ]
     }
   },
@@ -937,23 +912,23 @@ const LEGAL_COPY = {
     terms: {
       title: 'Termos e Política de Serviço',
       paragraphs: [
-        'A YHC HANDYMAX SOLUTIONS LLC (Registro Flórida #L24000195734) confirma sempre o valor exato antes de iniciar qualquer serviço.',
-        'Toda instalação inclui nível a laser, verificação em viga ou alvenaria, travas de segurança e limpeza básica antes da conclusão do pagamento.',
-        'Os combos promocionais ($99 / $140 / $150 / $180) valem para parede drywall oca e estão sujeitos à disponibilidade.'
+        'A YHC HANDYMAX SOLUTIONS LLC (Registro Flórida #L24000195734) confirma sempre o valor exato antes de iniciar qualquer furação.',
+        'Toda instalação inclui nivelamento a laser, fixação em viga ou alvenaria, travas de segurança, limpeza básica e garantia de serviço.',
+        'Os pacotes para 2 TVs ($199 / $230 / $260) valem para a mesma visita e endereço em parede drywall sem lareira; suportes não estão incluídos.'
       ]
     },
     privacy: {
       title: 'Aviso de Privacidade',
       paragraphs: [
-        'As informações preenchidas na calculadora são processadas apenas no seu navegador para gerar a mensagem do WhatsApp, SMS ou cópia.',
+        'Os dados preenchidos no simulador são processados apenas no seu navegador para gerar a mensagem do WhatsApp, SMS ou cópia.',
         'Não armazenamos dados de pagamento nem utilizamos rastreadores de terceiros.'
       ]
     },
     safety: {
       title: 'Diretrizes de Parede e Segurança',
       paragraphs: [
-        'TVs de 70" ou maiores exigem duas pessoas no encaixe por segurança. Caso possa ajudar nesse momento, a taxa de $80 do 2º técnico é dispensada ($0).',
-        'A passagem interna de cabos atende exclusivamente paredes ocas de drywall, nunca alvenaria maciça ou mármore.'
+        'TVs acima de 55" contam com manuseio em dupla para encaixe seguro no suporte.',
+        'Passagem interna ($70/trecho) e kits embutidos ($250/kit) atendem apenas paredes ocas de drywall; alvenaria e concreto utilizam canaleta externa discreta ($40/trecho).'
       ]
     }
   }
@@ -961,9 +936,9 @@ const LEGAL_COPY = {
 
 const state = {
   lang: 'en',
-  base: 'tv_65',
+  base: 'tv_55',
   wall: 'drywall',
-  bracket: 'own',
+  cable: 'none',
   addons: new Set(),
   lightboxIdx: 0,
   toastTimer: null
@@ -1067,96 +1042,67 @@ function syncOptionButtons(containerSelector, attrName, activeValue) {
 
 function enforceEstimatorRules() {
   const baseMeta = BASES[state.base];
-  const isDrywall = state.wall === 'drywall';
-  const bracketNotice = document.getElementById('bracketLockNotice');
+  const wallMeta = WALLS[state.wall];
+  const pkgWarn = document.getElementById('pkgConditionHint');
   const wallHint = document.getElementById('wallSurfaceHint');
 
-  // Lock/unlock brackets depending on bundle or PS5-only
-  const bracketBtns = document.querySelectorAll('#bracketOptionGrid .opt-btn');
-  if (baseMeta.includesFixedBracket) {
-    state.bracket = 'included';
-    if (bracketNotice) {
-      bracketNotice.textContent = t('est.bracketIncluded');
-      bracketNotice.hidden = false;
+  // Lock drywall-only cable routing on hard masonry walls
+  document.querySelectorAll('#cableOptionGrid .opt-btn').forEach((btn) => {
+    const cVal = btn.getAttribute('data-cable') || 'none';
+    const isDrywallOnly = CABLES[cVal] && CABLES[cVal].drywallOnly;
+    const shouldDisable = wallMeta.isHard && isDrywallOnly;
+    btn.disabled = shouldDisable;
+    if (shouldDisable && state.cable === cVal) {
+      state.cable = 'none';
     }
-    bracketBtns.forEach((b) => { b.disabled = true; b.classList.remove('is-selected'); b.setAttribute('aria-checked', 'false'); });
-  } else if (baseMeta.isPs5) {
-    state.bracket = 'own';
-    if (bracketNotice) {
-      bracketNotice.textContent = t('est.bracketPs5');
-      bracketNotice.hidden = false;
-    }
-    bracketBtns.forEach((b) => {
-      b.disabled = b.getAttribute('data-bracket') !== 'own';
-    });
-    syncOptionButtons('#bracketOptionGrid', 'data-bracket', state.bracket);
-  } else {
-    if (bracketNotice) bracketNotice.hidden = true;
-    if (state.bracket === 'included') state.bracket = 'own';
-    bracketBtns.forEach((b) => { b.disabled = false; });
-    syncOptionButtons('#bracketOptionGrid', 'data-bracket', state.bracket);
-  }
+  });
+  syncOptionButtons('#cableOptionGrid', 'data-cable', state.cable);
 
-  // Wall surface hint
   if (wallHint) {
-    if (!isDrywall) {
-      wallHint.textContent = baseMeta.isBundle ? t('est.w.hintBundleMasonry') : t('est.w.hintMasonry');
+    if (wallMeta.isHard) {
+      wallHint.textContent = t('est.w.hintHardwall');
       wallHint.hidden = false;
     } else {
       wallHint.hidden = true;
     }
   }
 
-  // Enable/disable add-on switches cleanly
-  document.querySelectorAll('#addonSwitchGrid .addon-check').forEach((chk) => {
-    const val = chk.value;
-    let shouldDisable = false;
-
-    if (!isDrywall && (val === 'hide_tv_cords' || val === 'hide_sb_cords')) shouldDisable = true;
-    if (baseMeta.isBundle && val === 'hide_tv_cords') shouldDisable = true;
-    if (baseMeta.isPs5 && ['hide_tv_cords', 'ps5_addon', 'uninstall_tv', 'second_tech'].includes(val)) shouldDisable = true;
-
-    chk.disabled = shouldDisable;
-    if (shouldDisable && chk.checked) {
-      chk.checked = false;
-      state.addons.delete(val);
+  const hasFireplace = state.addons.has('over_fireplace');
+  if (pkgWarn) {
+    if (baseMeta.isTwoTvPkg && (wallMeta.isHard || hasFireplace)) {
+      pkgWarn.textContent = t('est.pkgCondWarn');
+      pkgWarn.hidden = false;
+    } else {
+      pkgWarn.hidden = true;
     }
-  });
+  }
 }
 
 function getSelectedLabelMap() {
   return {
     baseKey: {
-      tv_65: 'est.b.tv65',
-      tv_over65: 'est.b.tvOver65',
-      bundle_99: 'est.b.b99',
-      bundle_140: 'est.b.b140',
-      bundle_150: 'est.b.b150',
-      bundle_180: 'est.b.b180',
-      ps5_only: 'est.b.ps5'
+      tv_55: 'est.b.tv55',
+      tv_over55: 'est.b.tvOver55',
+      pkg_199: 'est.b.p199',
+      pkg_230: 'est.b.p230',
+      pkg_260: 'est.b.p260',
+      custom_specialty: 'est.b.custom'
     }[state.base],
     wallKey: {
       drywall: 'est.w.drywall',
-      masonry: 'est.w.masonry',
-      fireplace: 'est.w.fireplace'
+      hardwall: 'est.w.hardwall'
     }[state.wall],
-    bracketKey: {
-      own: 'est.br.own',
-      included: 'est.br.included',
-      assemble: 'est.br.assemble',
-      fixed_70: 'est.br.fixed70',
-      motion_70: 'est.br.motion70',
-      fixed_100: 'est.br.fixed100',
-      motion_100: 'est.br.motion100'
-    }[state.bracket],
+    cableKey: {
+      none: 'est.c.none',
+      raceway: 'est.c.raceway',
+      inwall_drywall: 'est.c.inwallDrywall',
+      inwall_kit: 'est.c.inwallKit'
+    }[state.cable],
     addonKeys: {
-      hide_tv_cords: 'est.ad.hideTv',
-      soundbar_install: 'est.ad.soundbar',
-      hide_sb_cords: 'est.ad.hideSb',
-      led_lights: 'est.ad.led',
-      ps5_addon: 'est.ad.ps5',
-      uninstall_tv: 'est.ad.uninstall',
-      second_tech: 'est.ad.twoTech'
+      over_fireplace: 'est.ad.fireplace',
+      bracket_advice: 'est.ad.bracketAdvice',
+      soundbar: 'est.ad.soundbar',
+      ps5_led: 'est.ad.ps5Led'
     }
   };
 }
@@ -1165,24 +1111,43 @@ function renderEstimate() {
   enforceEstimatorRules();
 
   const keys = getSelectedLabelMap();
-  const basePrice = BASES[state.base].price;
-  const bracketPrice = BRACKETS[state.bracket] ? BRACKETS[state.bracket].price : 0;
+  const baseMeta = BASES[state.base];
+  const wallPrice = WALLS[state.wall].price;
+  const cablePrice = CABLES[state.cable].price;
 
-  let total = basePrice + bracketPrice;
+  let pricedSubtotal = (baseMeta.price || 0) + wallPrice + cablePrice;
+  let hasQuoteExtras = baseMeta.isCustom;
   const lines = [];
 
-  lines.push({ label: t(keys.baseKey), val: `$${basePrice}` });
-  lines.push({ label: `${t('ticket.wallLabel')}: ${t(keys.wallKey)}`, val: '$0' });
+  lines.push({
+    label: t(keys.baseKey),
+    val: baseMeta.isCustom ? t('est.quoteWord') : `${t('ticket.fromPrefix')} $${baseMeta.price}`
+  });
 
-  if (!BASES[state.base].isPs5) {
-    const brVal = state.bracket === 'included' ? t('ticket.includedTag') : (bracketPrice > 0 ? `+$${bracketPrice}` : '$0');
-    lines.push({ label: `${t('ticket.bracketLabel')}: ${t(keys.bracketKey)}`, val: brVal });
+  if (wallPrice > 0) {
+    lines.push({ label: `${t('ticket.wallLabel')}: ${t(keys.wallKey)}`, val: `+$${wallPrice}` });
+  } else {
+    lines.push({ label: `${t('ticket.wallLabel')}: ${t(keys.wallKey)}`, val: '$0' });
+  }
+
+  if (cablePrice > 0) {
+    lines.push({ label: `${t('ticket.cableLabel')}: ${t(keys.cableKey)}`, val: `+$${cablePrice}` });
+  } else {
+    lines.push({ label: `${t('ticket.cableLabel')}: ${t(keys.cableKey)}`, val: '$0' });
   }
 
   state.addons.forEach((adKey) => {
-    const price = ADDONS[adKey] ? ADDONS[adKey].price : 0;
-    total += price;
-    lines.push({ label: t(keys.addonKeys[adKey]), val: `+$${price}` });
+    const ad = ADDONS[adKey];
+    if (!ad) return;
+    if (ad.isQuote) {
+      hasQuoteExtras = true;
+      lines.push({ label: t(keys.addonKeys[adKey]), val: t('est.quoteWord') });
+    } else if (ad.price > 0) {
+      pricedSubtotal += ad.price;
+      lines.push({ label: t(keys.addonKeys[adKey]), val: `+$${ad.price}` });
+    } else {
+      lines.push({ label: t(keys.addonKeys[adKey]), val: '$0' });
+    }
   });
 
   const dl = document.getElementById('ticketLines');
@@ -1199,23 +1164,30 @@ function renderEstimate() {
     });
   }
 
-  const totalEl = document.getElementById('ticketTotalVal');
-  if (totalEl) totalEl.textContent = `$${total}`;
+  let displayTotal = '';
+  if (baseMeta.isCustom) {
+    displayTotal = pricedSubtotal > 0 ? `${t('ticket.customTotal')} (+$${pricedSubtotal})` : t('ticket.customTotal');
+  } else if (hasQuoteExtras) {
+    displayTotal = `${t('ticket.fromPrefix')} $${pricedSubtotal} ${t('ticket.plusCustomQuote')}`;
+  } else {
+    displayTotal = `${t('ticket.fromPrefix')} $${pricedSubtotal}`;
+  }
 
-  // Build message links
+  const totalEl = document.getElementById('ticketTotalVal');
+  if (totalEl) totalEl.textContent = displayTotal;
+
   const nameVal = (document.getElementById('quoteName')?.value || '').trim();
   const cityVal = (document.getElementById('quoteCityZip')?.value || '').trim();
   const winSel = document.getElementById('quoteWindow');
   const winVal = winSel && winSel.selectedIndex >= 0 ? winSel.options[winSel.selectedIndex].text : '';
   const lineRaw = document.getElementById('quoteLine')?.value || '17864744728';
   const notesVal = (document.getElementById('quoteNotes')?.value || '').trim();
-
   const lineFormatted = lineRaw === '17862200733' ? '(786) 220-0733' : '(786) 474-4728';
 
   const msgParts = [
     `YHC Handymax Solutions (${state.lang.toUpperCase()})`,
     ...lines.map((l) => `- ${l.label}: ${l.val}`),
-    `${t('ticket.totalLabel')}: $${total}`
+    `${t('ticket.totalLabel')}: ${displayTotal}`
   ];
   if (nameVal) msgParts.push(`${t('quote.f.name')}: ${nameVal}`);
   if (cityVal) msgParts.push(`${t('quote.f.city')}: ${cityVal}`);
@@ -1243,7 +1215,7 @@ function renderEstimate() {
 function initEstimator() {
   document.querySelectorAll('#baseOptionGrid .opt-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.base = btn.getAttribute('data-base') || 'tv_65';
+      state.base = btn.getAttribute('data-base') || 'tv_55';
       syncOptionButtons('#baseOptionGrid', 'data-base', state.base);
       renderEstimate();
     });
@@ -1257,11 +1229,11 @@ function initEstimator() {
     });
   });
 
-  document.querySelectorAll('#bracketOptionGrid .opt-btn').forEach((btn) => {
+  document.querySelectorAll('#cableOptionGrid .opt-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (btn.disabled) return;
-      state.bracket = btn.getAttribute('data-bracket') || 'own';
-      syncOptionButtons('#bracketOptionGrid', 'data-bracket', state.bracket);
+      state.cable = btn.getAttribute('data-cable') || 'none';
+      syncOptionButtons('#cableOptionGrid', 'data-cable', state.cable);
       renderEstimate();
     });
   });
@@ -1461,6 +1433,11 @@ function initDrawerAndModals() {
     if (e.target === drawer) setDrawer(false);
   });
   drawer?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+
+  const mqDesktop = window.matchMedia('(min-width: 1081px)');
+  mqDesktop.addEventListener('change', (e) => {
+    if (e.matches) setDrawer(false);
+  });
 
   const legalModal = document.getElementById('legalModal');
   const legalTitle = document.getElementById('legalTitle');
