@@ -38,7 +38,11 @@ const ADDONS = {
   over_fireplace: { price: 25, isQuote: false },
   bracket_advice: { price: 0, isQuote: false },
   soundbar: { price: 0, isQuote: true },
-  ps5_led: { price: 0, isQuote: true }
+  ps5_led: { price: 0, isQuote: true },
+  fans_lights: { price: 0, isQuote: true },
+  security_cam: { price: 0, isQuote: true },
+  shelves_decor: { price: 0, isQuote: true },
+  assembly_repairs: { price: 0, isQuote: true }
 };
 
 const I18N = {
@@ -57,9 +61,9 @@ const I18N = {
     'status.closed': 'Next-Day Slots',
 
     'hero.eyebrow': 'Miami-Dade & Broward · English, Español, Português',
-    'hero.title': 'TV wall mounting and home installs in Miami.',
-    'hero.lead': 'Anchored cleanly into wood or metal studs, concrete, brick, stone, or marble. Level mounting, tidy cable routing, two-person handling over 55", and clear upfront pricing.',
-    'hero.priceNote': 'Standard TV mounting from $110 · Two-TV drywall packages from $199 · Bracket not included',
+    'hero.title': 'TV wall mounting & handyman installs in Miami.',
+    'hero.lead': 'TVs (32"–100"), cable concealment, ceiling fans, cameras, floating shelves, decorative wall panels, furniture assembly, and home repairs across wood/metal studs, concrete, brick, stone, or marble.',
+    'hero.priceNote': 'Standard TV mounting from $110 · Two-TV drywall packages from $199 · Multi-service visits available',
     'hero.ctaEstimate': 'Estimate & Book',
     'hero.ctaWhatsapp': 'WhatsApp Now',
     'hero.insetTitle': 'Completed jobs in South Florida',
@@ -73,26 +77,35 @@ const I18N = {
     'trust.langsTitle': 'EN · ES · PT Crew',
     'trust.langsSub': 'English, Español & Português spoken',
 
-    'services.title': 'What we mount and conceal',
-    'services.sub': 'Equipped for South Florida condos and single-family homes across drywall studs, concrete, brick, stone, tile, and fireplace walls.',
+    'services.title': 'Everything we install, mount, and build',
+    'services.sub': 'From TVs and cable concealment to ceiling fans, security cameras, floating stands, decorative wall panels, furniture assembly, and painting across Miami-Dade and Broward.',
     'services.c1.tag': 'From $110',
-    'services.c1.title': 'TV Wall Mounting (32"–85"+)',
-    'services.c1.desc': 'Up to 55" from $110 on drywall with no surcharge, or over 55" from $150 with two-person handling, level calibration, and cleanup.',
+    'services.c1.title': 'TV Wall & Ceiling Mounting',
+    'services.c1.desc': '32"–100"+ TVs on drywall, concrete, brick, stone, or marble, plus ceiling mounts and TV removal/uninstallation with laser leveling.',
     'services.c2.tag': 'From $40',
-    'services.c2.title': 'Cable Concealment Options',
+    'services.c2.title': 'Cable Concealment & Power',
     'services.c2.desc': 'Paintable surface raceway ($40/run), in-wall drywall routing ($70/run), or a complete installed in-wall power kit ($250/kit).',
     'services.c3.tag': 'From +$25',
-    'services.c3.title': 'Fireplaces & Hard Surfaces',
-    'services.c3.desc': 'Heat-clearance checks above fireplaces ($25+ extra) and masonry anchors for brick, stone, tile, concrete, or metal ($25+ extra).',
-    'services.c4.tag': 'Custom Quote',
-    'services.c4.title': 'Samsung Frame & MantelMount',
-    'services.c4.desc': 'Flush Frame TV alignment, One Connect Box cable planning, Art Mode setup, and pull-down MantelMount brackets quoted separately.',
-    'services.c5.tag': 'Same Visit',
-    'services.c5.title': 'Soundbars, PS5 & LED Lighting',
-    'services.c5.desc': 'Center-aligned soundbars, flush wall-mounted PlayStation consoles, and LED bias light strips installed during your TV visit.',
-    'services.c6.tag': 'Included Help',
-    'services.c6.title': 'Bracket Selection & VESA Help',
-    'services.c6.desc': 'Prices exclude the mount. We help verify the right fixed, tilting, or full-motion VESA bracket for your screen and wall before arrival.',
+    'services.c3.title': 'Fireplaces, Frame & MantelMount',
+    'services.c3.desc': 'Heat-clearance setups over fireplaces (+$25+), masonry anchors (+$25+), Samsung Frame flush fit, and pull-down MantelMounts.',
+    'services.c4.tag': 'Same Visit',
+    'services.c4.title': 'Soundbars, PS5, LED & Projectors',
+    'services.c4.desc': 'Center-aligned soundbars, flush wall-mounted PS5 consoles, colorful LED TV backlights (up to 80"), and projector screens.',
+    'services.c5.tag': 'Custom Quote',
+    'services.c5.title': 'Fans, Lighting & Smart Security',
+    'services.c5.desc': 'Ceiling fans, ceiling lamps, wireless & floodlight security cameras, and Ring smart doorbells installed and tested cleanly.',
+    'services.c6.tag': 'Custom Quote',
+    'services.c6.title': 'Shelves, Mirrors & Wall Panels',
+    'services.c6.desc': 'Floating shelves & media stands, bathroom/closet racks, curtains, blinds, mirrors, framed art, and decorative wall coverings.',
+    'services.c7.tag': 'Custom Quote',
+    'services.c7.title': 'Furniture, Playgrounds & Toys',
+    'services.c7.desc': 'Assembly of beds, sofas, dressers, drawers, media consoles, children\'s outdoor playgrounds, and toy structures.',
+    'services.c8.tag': 'Custom Quote',
+    'services.c8.title': 'Painting & General Repairs',
+    'services.c8.desc': 'Interior, exterior, and furniture painting, drywall hole patching, replacing worn hardware, and general home fixes.',
+    'services.c9.tag': 'Included Help',
+    'services.c9.title': 'Bracket & VESA Guidance',
+    'services.c9.desc': 'Need a fixed or full-motion bracket up to 100"? We advise on VESA compatibility and wall anchors before or during your visit.',
 
     'pricing.title': 'Upfront Miami TV mounting rates',
     'pricing.sub': 'Tap any service or two-TV package below to load it directly into the live estimator.',
@@ -150,7 +163,7 @@ const I18N = {
     'quote.s1': 'Select TV Size or Two-TV Package',
     'quote.s2': 'Wall Material',
     'quote.s3': 'Cable Concealment',
-    'quote.s4': 'Fireplace & Extra Options',
+    'quote.s4': 'Fireplace, Tech & Home Installations',
     'quote.s5': 'Your Details & Preferred Time',
 
     'est.quoteWord': 'Quote',
@@ -161,6 +174,11 @@ const I18N = {
     'est.b.p260': '2 TVs up to 70" max each (drywall)',
     'est.b.custom': 'Samsung Frame TV / MantelMount',
     'est.pkgCondWarn': 'Note: Two-TV package rates ($199/$230/$260) apply to drywall walls not over a fireplace; hard surface or fireplace surcharges may adjust final quote.',
+    'est.addMoreTitle': 'Need more TVs in this visit?',
+    'est.addMoreSub': 'Add extra screens on top of your selection with + / −',
+    'est.extraTv55': 'Extra TV up to 55"',
+    'est.extraTvOver55': 'Extra TV over 55"',
+    'est.cableQtyLabel': 'Runs / Kits quantity',
 
     'est.w.drywall': 'Drywall (No extra charge)',
     'est.w.hardwall': 'Brick, Stone, Tile, Concrete or Metal',
@@ -175,7 +193,11 @@ const I18N = {
     'est.ad.bracketAdvice': 'Need help choosing my TV bracket',
     'est.ad.freeNote': 'Included ($0)',
     'est.ad.soundbar': 'Add soundbar mounting',
-    'est.ad.ps5Led': 'Add PS5 wall mount or LED lights',
+    'est.ad.ps5Led': 'Add PS5 mount, LED or projector',
+    'est.ad.fansLights': 'Ceiling fan or light fixture',
+    'est.ad.securityCam': 'Security camera / Ring doorbell',
+    'est.ad.shelvesDecor': 'Shelves, mirrors, curtains or blinds',
+    'est.ad.assemblyRepairs': 'Furniture, wall panels, painting or repair',
 
     'quote.f.name': 'Full Name',
     'quote.f.namePh': 'e.g. Carlos Mendez',
@@ -238,14 +260,20 @@ const I18N = {
     'process.s4.t': 'Inspect & Settle',
     'process.s4.d': 'Test tilt or swivel motion, verify dead-level symmetry, and finish under our workmanship warranty.',
 
-    'handyman.title': 'Additional wall and home installations',
-    'handyman.sub': 'Already scheduling a TV mount? Tap any task below to include it in your estimate notes during the same visit.',
-    'handyman.h1.t': 'Floating Shelves & Millwork',
-    'handyman.h1.d': 'Level floating media shelves, decorative ledges, cabinets, and console walls aligned under your TV.',
-    'handyman.h2.t': 'Mirrors, Frames & Blinds',
-    'handyman.h2.d': 'Heavy mirrors, gallery walls, framed art, curtain rods, and window blinds mounted straight and secure.',
-    'handyman.h3.t': 'Furniture & Commercial Displays',
-    'handyman.h3.d': 'Media consoles, desks, dressers, and commercial signage or conference-room screens mounted cleanly.',
+    'handyman.title': 'Additional wall, smart home, and handyman installs',
+    'handyman.sub': 'Already booking a TV mount or need standalone handyman help? Tap any task below to add it straight into your estimate notes.',
+    'handyman.h1.t': 'Floating Shelves, Stands & Racks',
+    'handyman.h1.d': 'Floating shelves, floating TV stands, bathroom racks, closet shelving, and cabinet hardware aligned level.',
+    'handyman.h2.t': 'Mirrors, Curtains, Blinds & Art',
+    'handyman.h2.d': 'Heavy or small mirrors, curtain rods, blinds, canvas pieces, and gallery picture walls hung straight and secure.',
+    'handyman.h3.t': 'Ceiling Fans & Light Fixtures',
+    'handyman.h3.d': 'Ceiling fans, ceiling lamps, pendant lighting, and ambient LED strips installed cleanly in bedrooms or living areas.',
+    'handyman.h4.t': 'Security Cameras & Ring Doorbells',
+    'handyman.h4.d': 'Wireless indoor/outdoor security cameras, exterior floodlight cameras, and smart video doorbells mounted and positioned.',
+    'handyman.h5.t': 'Furniture, Playgrounds & Toys',
+    'handyman.h5.d': 'Assembly of beds, sofas, dressers, drawers, media consoles, children\'s outdoor playgrounds, and toys.',
+    'handyman.h6.t': 'Wall Panels, Painting & Repairs',
+    'handyman.h6.d': 'Decorative wall coverings, room/interior/exterior/furniture painting, drywall hole patching, and general repairs.',
     'handyman.addBtn': '+ Add to inquiry notes',
     'handyman.addedToast': 'Added to quote notes',
 
@@ -325,9 +353,9 @@ const I18N = {
     'status.closed': 'Citas Mañana',
 
     'hero.eyebrow': 'Miami-Dade y Broward · English, Español, Português',
-    'hero.title': 'Montaje de TV e instalaciones en pared en Miami.',
-    'hero.lead': 'Fijación en vigas de madera o metal, concreto, ladrillo, piedra o mármol. Nivelación precisa, cables ordenados, manejo entre dos personas en pantallas grandes y tarifas claras.',
-    'hero.priceNote': 'Montaje estándar desde $110 · Paquetes de 2 TVs en drywall desde $199 · Base no incluida',
+    'hero.title': 'Montaje de TV e instalaciones handyman en Miami.',
+    'hero.lead': 'TVs (32"–100"), ocultado de cables, ventiladores de techo, cámaras, repisas flotantes, revestimiento decorativo, armado de muebles y reparaciones en drywall, concreto, piedra o mármol.',
+    'hero.priceNote': 'Montaje estándar desde $110 · Paquetes de 2 TVs en drywall desde $199 · Varios servicios en una visita',
     'hero.ctaEstimate': 'Cotizar y Reservar',
     'hero.ctaWhatsapp': 'WhatsApp Ahora',
     'hero.insetTitle': 'Trabajos completados en el sur de Florida',
@@ -341,26 +369,35 @@ const I18N = {
     'trust.langsTitle': 'Equipo EN · ES · PT',
     'trust.langsSub': 'Atención en Español, English y Português',
 
-    'services.title': 'Lo que instalamos y ocultamos',
-    'services.sub': 'Equipados para apartamentos y casas del sur de Florida en drywall con vigas, concreto, ladrillo, piedra, porcelanato y muros con chimenea.',
+    'services.title': 'Todo lo que instalamos, montamos y armamos',
+    'services.sub': 'Desde TVs y cables ocultos hasta ventiladores, cámaras de seguridad, muebles flotantes, paneles decorativos, armado de muebles y pintura en Miami-Dade y Broward.',
     'services.c1.tag': 'Desde $110',
-    'services.c1.title': 'Montaje de TV (32"–85"+)',
-    'services.c1.desc': 'Hasta 55" desde $110 en drywall sin cargo extra, o mayores a 55" desde $150 con manejo entre dos, nivelación y limpieza.',
+    'services.c1.title': 'Montaje de TV en Pared y Techo',
+    'services.c1.desc': 'TVs de 32"–100"+ en drywall, concreto, ladrillo, piedra o mármol, además de bases de techo y desinstalación con nivel láser.',
     'services.c2.tag': 'Desde $40',
-    'services.c2.title': 'Ocultado de Cables',
+    'services.c2.title': 'Ocultado de Cables y Energía',
     'services.c2.desc': 'Canaleta exterior pintable ($40/tramo), paso interno dentro de drywall ($70/tramo) o kit empotrado completo ($250/kit).',
     'services.c3.tag': 'Desde +$25',
-    'services.c3.title': 'Chimeneas y Paredes Duras',
-    'services.c3.desc': 'Revisión térmica sobre chimenea ($25+ extra) y taquetes para ladrillo, piedra, cerámica, concreto o metal ($25+ extra).',
-    'services.c4.tag': 'Cotización',
-    'services.c4.title': 'Samsung Frame y MantelMount',
-    'services.c4.desc': 'Alineación al ras de Samsung Frame con One Connect Box, Modo Arte y brazos abatibles MantelMount cotizados aparte.',
-    'services.c5.tag': 'Misma Visita',
-    'services.c5.title': 'Soundbars, PS5 y Luces LED',
-    'services.c5.desc': 'Barras de sonido centradas, montaje vertical de PS5 en pared e iluminación LED trasera instalados en la misma visita.',
-    'services.c6.tag': 'Asesoría VESA',
-    'services.c6.title': 'Guía de Soporte y Medidas VESA',
-    'services.c6.desc': 'Los precios no incluyen la base. Verificamos contigo el soporte fijo, inclinable o full-motion correcto antes de la cita.',
+    'services.c3.title': 'Chimeneas, Frame y MantelMount',
+    'services.c3.desc': 'Revisión térmica sobre chimenea (+$25+), taquetes para pared dura (+$25+), Samsung Frame al ras y brazos MantelMount.',
+    'services.c4.tag': 'Misma Visita',
+    'services.c4.title': 'Soundbars, PS5, LED y Proyectores',
+    'services.c4.desc': 'Barras de sonido centradas, montaje vertical de PS5, luces LED de colores (hasta 80") y pantallas de proyector.',
+    'services.c5.tag': 'Cotización',
+    'services.c5.title': 'Ventiladores, Luces y Cámaras',
+    'services.c5.desc': 'Ventiladores de techo, lámparas, cámaras de seguridad inalámbricas o con reflector y timbres Ring instalados y probados.',
+    'services.c6.tag': 'Cotización',
+    'services.c6.title': 'Repisas, Espejos y Paneles de Pared',
+    'services.c6.desc': 'Repisas y muebles flotantes, racks de baño y clóset, cortinas, persianas, espejos, cuadros y revestimiento decorativo.',
+    'services.c7.tag': 'Cotización',
+    'services.c7.title': 'Muebles, Parques y Juguetes',
+    'services.c7.desc': 'Armado de camas, sofás, gavetas, escritorios, consolas multimedia, parques infantiles y juguetes.',
+    'services.c8.tag': 'Cotización',
+    'services.c8.title': 'Pintura y Reparaciones Generales',
+    'services.c8.desc': 'Pintura de cuartos, interiores, exteriores y muebles, resane de huecos en drywall, cambio de piezas y reparaciones.',
+    'services.c9.tag': 'Asesoría VESA',
+    'services.c9.title': 'Guía de Soporte y Medidas VESA',
+    'services.c9.desc': '¿Necesitas base fija o articulada hasta 100"? Te orientamos con la medida VESA y anclajes antes o durante tu visita.',
 
     'pricing.title': 'Tarifas claras de montaje en Miami',
     'pricing.sub': 'Toca cualquier servicio o paquete de dos TVs abajo para cargarlo en el cotizador.',
@@ -414,11 +451,11 @@ const I18N = {
     'disclosure.accBody': 'Los brazos abatibles MantelMount y televisores Samsung Frame se cotizan por separado. No vendemos soportes, pero te ayudamos a elegir la base VESA ideal para tu TV y pared. Incluye nivel láser y limpieza.',
 
     'quote.title': 'Arma tu presupuesto de instalación',
-    'quote.sub': 'Elige tamaño o paquete, tipo de pared y manejo de cables, y envía el resumen directo por WhatsApp o SMS.',
+    'quote.sub': 'Elige tamaño o paquete, suma TVs adicionales con +, tipo de pared y extras, y envía el resumen por WhatsApp o SMS.',
     'quote.s1': 'Elige Tamaño de TV o Paquete de 2 TVs',
     'quote.s2': 'Material de la Pared',
     'quote.s3': 'Manejo de Cables',
-    'quote.s4': 'Chimenea y Opciones Extra',
+    'quote.s4': 'Chimenea, Tecnología e Instalaciones del Hogar',
     'quote.s5': 'Tus Datos y Horario',
 
     'est.quoteWord': 'Cotizar',
@@ -429,6 +466,11 @@ const I18N = {
     'est.b.p260': '2 TVs hasta 70" máx. c/u (drywall)',
     'est.b.custom': 'Samsung Frame TV / MantelMount',
     'est.pkgCondWarn': 'Aviso: Los paquetes de 2 TVs ($199/$230/$260) aplican a paredes de drywall sin chimenea; muros duros o chimenea ajustan el total final.',
+    'est.addMoreTitle': '¿Necesitas sumar más TVs a esta visita?',
+    'est.addMoreSub': 'Agrega pantallas adicionales sobre tu selección con + / −',
+    'est.extraTv55': 'TV extra hasta 55"',
+    'est.extraTvOver55': 'TV extra mayor a 55"',
+    'est.cableQtyLabel': 'Cantidad de tramos / kits',
 
     'est.w.drywall': 'Drywall (Sin cargo extra)',
     'est.w.hardwall': 'Ladrillo, Piedra, Cerámica, Concreto o Metal',
@@ -443,7 +485,11 @@ const I18N = {
     'est.ad.bracketAdvice': 'Necesito ayuda eligiendo soporte TV',
     'est.ad.freeNote': 'Incluido ($0)',
     'est.ad.soundbar': 'Agregar instalación de Soundbar',
-    'est.ad.ps5Led': 'Agregar PS5 en pared o luces LED',
+    'est.ad.ps5Led': 'Agregar PS5 en pared, LED o proyector',
+    'est.ad.fansLights': 'Ventilador de techo o lámpara',
+    'est.ad.securityCam': 'Cámara de seguridad / timbre Ring',
+    'est.ad.shelvesDecor': 'Repisas, espejos, cortinas o persianas',
+    'est.ad.assemblyRepairs': 'Muebles, paneles, pintura o reparación',
 
     'quote.f.name': 'Nombre Completo',
     'quote.f.namePh': 'ej. Carlos Méndez',
@@ -506,14 +552,20 @@ const I18N = {
     'process.s4.t': 'Revisión y Garantía',
     'process.s4.d': 'Probamos inclinación o giro, comprobamos el nivel exacto y cerramos con garantía de instalación.',
 
-    'handyman.title': 'Instalaciones adicionales de pared y hogar',
-    'handyman.sub': '¿Ya agendas tu TV? Agrega cualquiera de estas tareas a tus notas para resolverlas en la misma visita.',
-    'handyman.h1.t': 'Repisas Flotantes y Carpintería',
-    'handyman.h1.d': 'Instalación nivelada de repisas multimedia, gabinetes de pared y detalles bajo tu televisor.',
-    'handyman.h2.t': 'Espejos, Cuadros y Persianas',
-    'handyman.h2.d': 'Espejos pesados, galerías de marcos, cortineros y persianas nivelados de extremo a extremo.',
-    'handyman.h3.t': 'Muebles y Pantallas Comerciales',
-    'handyman.h3.d': 'Armado de muebles, escritorios y montaje comercial para oficinas y salas de reuniones.',
+    'handyman.title': 'Instalaciones adicionales en paredes, hogar y smart home',
+    'handyman.sub': '¿Ya agendas tu TV o necesitas un trabajo handyman? Toca cualquier servicio abajo para sumarlo directo a tus notas.',
+    'handyman.h1.t': 'Repisas, Muebles Flotantes y Racks',
+    'handyman.h1.d': 'Repisas flotantes, muebles flotantes de TV, organizadores de baño, clóset y herrajes nivelados.',
+    'handyman.h2.t': 'Espejos, Cortinas, Persianas y Cuadros',
+    'handyman.h2.d': 'Espejos pesados o pequeños, cortineros, persianas, lienzos y galerías de cuadros bien alineados.',
+    'handyman.h3.t': 'Ventiladores de Techo y Lámparas',
+    'handyman.h3.d': 'Instalación limpia de ventiladores de techo, lámparas colgantes y tiras LED ambientales en salas o cuartos.',
+    'handyman.h4.t': 'Cámaras de Seguridad y Timbres Ring',
+    'handyman.h4.d': 'Cámaras inalámbricas interiores o exteriores con reflector y timbres inteligentes instalados y calibrados.',
+    'handyman.h5.t': 'Muebles, Parques Infantiles y Juguetes',
+    'handyman.h5.d': 'Armado de camas, sofás, gavetas, escritorios, consolas, parques infantiles y juguetes.',
+    'handyman.h6.t': 'Paneles Decorativos, Pintura y Reparaciones',
+    'handyman.h6.d': 'Revestimiento decorativo de pared, pintura de cuartos o muebles, resane de drywall y reparaciones.',
     'handyman.addBtn': '+ Agregar a notas de cotización',
     'handyman.addedToast': 'Agregado a notas',
 
@@ -593,9 +645,9 @@ const I18N = {
     'status.closed': 'Vagas Amanhã',
 
     'hero.eyebrow': 'Miami-Dade e Broward · English, Español, Português',
-    'hero.title': 'Instalação de TV na parede e serviços em Miami.',
-    'hero.lead': 'Fixação firme em vigas de madeira ou metal, concreto, tijolo, pedra ou mármore. Nivelamento preciso, cabos organizados, manuseio duplo em telas grandes e valores transparentes.',
-    'hero.priceNote': 'Instalação padrão a partir de $110 · Pacotes 2 TVs drywall desde $199 · Suporte não incluído',
+    'hero.title': 'Montagem de TV e serviços completos de handyman em Miami.',
+    'hero.lead': 'De TVs em drywall, concreto ou lareira até ventiladores, câmeras, cortinas, montagem de móveis, pintura e reparos gerais com acabamento limpo.',
+    'hero.priceNote': 'TV desde $110 · Pacotes 2 TVs drywall desde $199 · Visitas multi-serviço disponíveis',
     'hero.ctaEstimate': 'Simular e Agendar',
     'hero.ctaWhatsapp': 'WhatsApp Agora',
     'hero.insetTitle': 'Instalações concluídas no sul da Flórida',
@@ -609,26 +661,35 @@ const I18N = {
     'trust.langsTitle': 'Equipe EN · ES · PT',
     'trust.langsSub': 'Atendimento em Português, English e Español',
 
-    'services.title': 'O que instalamos e embutimos',
-    'services.sub': 'Equipados para apartamentos e casas no sul da Flórida em drywall, concreto, tijolo, pedra, porcelanato e paredes com lareira.',
+    'services.title': 'TV, casa inteligente e serviços completos de handyman',
+    'services.sub': 'Equipados para apartamentos e casas no sul da Flórida: montagem em parede/teto, elétrica leve, segurança, marcenaria, montagem de móveis e reparos.',
     'services.c1.tag': 'Desde $110',
-    'services.c1.title': 'Montagem de TV (32"–85"+)',
-    'services.c1.desc': 'Até 55" a partir de $110 no drywall sem taxa extra, ou acima de 55" desde $150 com manuseio duplo e nivelamento.',
+    'services.c1.title': 'Montagem de TV e Teto (32"–85"+)',
+    'services.c1.desc': 'Até 55" desde $110 ou acima de 55" desde $150 em drywall, concreto, tijolo ou pedra. Também instalamos suportes de teto, telas de projeção e remoção de TVs.',
     'services.c2.tag': 'Desde $40',
-    'services.c2.title': 'Ocultamento de Cabos',
-    'services.c2.desc': 'Canaleta discreta ($40/trecho), passagem interna em drywall ($70/trecho) ou kit elétrico embutido completo ($250/kit).',
-    'services.c3.tag': 'Desde +$25',
-    'services.c3.title': 'Lareiras e Paredes Maciças',
-    'services.c3.desc': 'Altura térmica sobre lareira ($25+ extra) e buchas pesadas para tijolo, pedra, porcelanato, concreto ou metal ($25+ extra).',
-    'services.c4.tag': 'Sob Consulta',
-    'services.c4.title': 'Samsung Frame e MantelMount',
-    'services.c4.desc': 'Montagem rente da Samsung Frame com One Connect Box, Modo Arte e suportes retráteis MantelMount orçados à parte.',
-    'services.c5.tag': 'Mesma Visita',
-    'services.c5.title': 'Soundbars, PS5 e Fitas LED',
-    'services.c5.desc': 'Soundbars alinhadas, PS5 montado na parede e iluminação LED traseira instalados na mesma visita.',
-    'services.c6.tag': 'Guia VESA',
-    'services.c6.title': 'Orientação de Suporte VESA',
-    'services.c6.desc': 'Valores não incluem o suporte. Ajudamos a confirmar o suporte fixo, inclinável ou articulado certo antes da visita.',
+    'services.c2.title': 'Ocultamento de Cabos e Lareiras',
+    'services.c2.desc': 'Canaleta discreta ($40/trecho), passagem interna em drywall ($70/trecho) ou kit elétrico embutido ($250/kit). Altura térmica sobre lareira (+$25+).',
+    'services.c3.tag': 'Sob Consulta',
+    'services.c3.title': 'Samsung Frame, MantelMount e Áudio',
+    'services.c3.desc': 'Samsung Frame rente com caixa One Connect, suportes retráteis MantelMount, soundbars, consoles PS5 na parede e fitas LED.',
+    'services.c4.tag': 'Elétrica Leve',
+    'services.c4.title': 'Ventiladores de Teto e Luminárias',
+    'services.c4.desc': 'Instalação e troca de ventiladores de teto, pendentes, luminárias de parede, spots e pontos de luz internos ou externos.',
+    'services.c5.tag': 'Smart Home',
+    'services.c5.title': 'Câmeras de Segurança e Ring',
+    'services.c5.desc': 'Câmeras Wi-Fi, câmeras com refletor externo, campainhas Ring/vídeo porteiro e sensores fixados em madeira, estuque ou concreto.',
+    'services.c6.tag': 'Decoração e Janelas',
+    'services.c6.title': 'Cortinas, Persianas e Prateleiras',
+    'services.c6.desc': 'Varões de cortina, persianas, prateleiras flutuantes, racks suspensos, espelhos, quadros, galerias de parede e painéis decorativos.',
+    'services.c7.tag': 'Montagem',
+    'services.c7.title': 'Móveis, Armários e Parquinhos',
+    'services.c7.desc': 'Montagem de camas, sofás, cômodas, escrivaninhas, racks de TV, armários, organizadores de banheiro/closet e parquinhos infantis.',
+    'services.c8.tag': 'Acabamentos',
+    'services.c8.title': 'Pintura e Reparos em Drywall',
+    'services.c8.desc': 'Pintura interna, externa e de móveis, fechamento de furos em drywall, retoques e reparos gerais residenciais.',
+    'services.c9.tag': 'Guia VESA',
+    'services.c9.title': 'Orientação de Suportes e Ferragens',
+    'services.c9.desc': 'Os valores não incluem suportes. Conferimos o padrão VESA e o kit ideal para drywall, concreto, pedra, tijolo ou vigas metálicas.',
 
     'pricing.title': 'Preços transparentes em Miami',
     'pricing.sub': 'Toque em qualquer serviço ou pacote abaixo para preencher o orçamento ao vivo.',
@@ -682,11 +743,11 @@ const I18N = {
     'disclosure.accBody': 'Suportes retráteis MantelMount e Samsung Frame TV são orçados separadamente. Não vendemos suportes, mas orientamos na escolha do modelo VESA certo. Toda visita inclui nivelamento a laser, fixação segura e limpeza.',
 
     'quote.title': 'Monte seu orçamento de instalação',
-    'quote.sub': 'Escolha tamanho da TV ou pacote, material da parede e acabamento dos cabos, e envie o resumo por WhatsApp ou SMS.',
+    'quote.sub': 'Escolha uma TV ou pacote de 2 TVs, adicione TVs extras ou mais trechos de cabos com +, selecione a parede e outros serviços.',
     'quote.s1': 'Escolha Tamanho da TV ou Pacote de 2 TVs',
     'quote.s2': 'Material da Parede',
     'quote.s3': 'Ocultamento de Cabos',
-    'quote.s4': 'Lareira e Extras',
+    'quote.s4': 'Lareira e Serviços Extras',
     'quote.s5': 'Seus Dados e Horário',
 
     'est.quoteWord': 'Orçar',
@@ -697,6 +758,10 @@ const I18N = {
     'est.b.p260': '2 TVs até 70" máx. cada (drywall)',
     'est.b.custom': 'Samsung Frame TV / MantelMount',
     'est.pkgCondWarn': 'Obs.: Os pacotes de 2 TVs ($199/$230/$260) valem para drywall sem lareira; paredes duras ou lareira ajustam o valor final.',
+    'est.addMoreTitle': 'Adicionar mais TVs ao mesmo orçamento',
+    'est.addMoreSub': 'Precisa de 3+ TVs ou somar telas a um pacote? Use + / −.',
+    'est.extraTv55': 'TV extra até 55" (+$110 cada)',
+    'est.extraTvOver55': 'TV extra acima de 55" (+$150 cada)',
 
     'est.w.drywall': 'Drywall (Sem taxa extra)',
     'est.w.hardwall': 'Tijolo, Pedra, Cerâmica, Concreto ou Metal',
@@ -706,12 +771,17 @@ const I18N = {
     'est.c.raceway': 'Canaleta externa (por trecho)',
     'est.c.inwallDrywall': 'Passagem interna na parede (só drywall)',
     'est.c.inwallKit': 'Kit embutido instalado (por kit)',
+    'est.cableQtyLabel': 'Quantidade de trechos ou kits de cabo',
 
     'est.ad.fireplace': 'Instalar sobre lareira (checagem térmica)',
     'est.ad.bracketAdvice': 'Preciso de ajuda para escolher o suporte',
     'est.ad.freeNote': 'Incluído ($0)',
     'est.ad.soundbar': 'Incluir montagem de Soundbar',
     'est.ad.ps5Led': 'Incluir PS5 na parede ou fitas LED',
+    'est.ad.fansLights': 'Ventiladores de teto ou luminárias',
+    'est.ad.securityCam': 'Câmeras de segurança / campainha Ring',
+    'est.ad.shelvesDecor': 'Cortinas, persianas, prateleiras ou espelhos',
+    'est.ad.assemblyRepairs': 'Montagem de móveis, pintura ou reparos drywall',
 
     'quote.f.name': 'Nome Completo',
     'quote.f.namePh': 'ex. Carlos Mendes',
@@ -774,14 +844,20 @@ const I18N = {
     'process.s4.t': 'Vistoria e Garantia',
     'process.s4.d': 'Testamos inclinação ou giro, conferimos o nivelamento e entregamos com garantia de serviço.',
 
-    'handyman.title': 'Instalações extras em paredes e casa',
-    'handyman.sub': 'Já vai montar sua TV? Toque abaixo para incluir outras tarefas nas notas da mesma visita.',
-    'handyman.h1.t': 'Prateleiras e Marcenaria',
-    'handyman.h1.d': 'Prateleiras flutuantes niveladas, nichos e gabinetes alinhados abaixo da tela.',
-    'handyman.h2.t': 'Espelhos, Quadros e Persianas',
-    'handyman.h2.d': 'Espelhos pesados, quadros, persianas e varões instalados com nível a laser.',
-    'handyman.h3.t': 'Móveis e Telas Comerciais',
-    'handyman.h3.d': 'Racks, escrivaninhas e telas comerciais para escritórios e salas de reunião.',
+    'handyman.title': 'Serviços completos de handyman para sua casa ou negócio',
+    'handyman.sub': 'Toque em qualquer item abaixo para adicioná-lo às notas do orçamento e combinar tudo na mesma visita.',
+    'handyman.h1.t': 'Ventiladores de Teto e Luminárias',
+    'handyman.h1.d': 'Instalação e troca de ventiladores de teto, pendentes, luminárias de parede e spots.',
+    'handyman.h2.t': 'Câmeras de Segurança e Ring',
+    'handyman.h2.d': 'Câmeras Wi-Fi ou com refletor, campainhas Ring/vídeo porteiro e sensores em drywall ou concreto.',
+    'handyman.h3.t': 'Cortinas, Persianas e Espelhos',
+    'handyman.h3.d': 'Varões de cortina, persianas, prateleiras flutuantes, quadros, galerias, espelhos e painéis decorativos.',
+    'handyman.h4.t': 'Montagem de Móveis e Parquinhos',
+    'handyman.h4.d': 'Camas, sofás, cômodas, escrivaninhas, racks suspensos, armários, organizadores e parquinhos infantis.',
+    'handyman.h5.t': 'Pintura e Reparos em Drywall',
+    'handyman.h5.d': 'Pintura interna, externa e de móveis, fechamento de furos em drywall, retoques e reparos gerais.',
+    'handyman.h6.t': 'Teto, Projetores e Telas Comerciais',
+    'handyman.h6.d': 'Suportes de teto, telas de projeção, remoção segura de TVs e telas para escritórios ou comércios.',
     'handyman.addBtn': '+ Incluir nas notas do orçamento',
     'handyman.addedToast': 'Adicionado às notas',
 
@@ -925,8 +1001,11 @@ const LEGAL_COPY = {
 const state = {
   lang: 'en',
   base: 'tv_55',
+  extraTv55: 0,
+  extraTvOver55: 0,
   wall: 'drywall',
   cable: 'none',
+  cableQty: 1,
   addons: new Set(),
   lightboxIdx: 0,
   toastTimer: null,
@@ -1072,6 +1151,26 @@ function enforceEstimatorRules() {
       pkgWarn.hidden = true;
     }
   }
+
+  const cableBar = document.getElementById('cableQtyBar');
+  if (cableBar) cableBar.hidden = state.cable === 'none';
+
+  const qtyEls = {
+    extraTv55: document.getElementById('qtyExtraTv55'),
+    extraTvOver55: document.getElementById('qtyExtraTvOver55'),
+    cableQty: document.getElementById('qtyCableQty')
+  };
+  Object.entries(qtyEls).forEach(([k, el]) => {
+    if (el) el.textContent = String(state[k]);
+  });
+
+  document.querySelectorAll('.qty-btn[data-qty-target]').forEach((btn) => {
+    const target = btn.getAttribute('data-qty-target');
+    const delta = parseInt(btn.getAttribute('data-qty-delta') || '0', 10);
+    const min = target === 'cableQty' ? 1 : 0;
+    const val = state[target] || 0;
+    btn.disabled = (delta < 0 && val <= min) || (delta > 0 && val >= 10);
+  });
 }
 
 function getSelectedLabelMap() {
@@ -1098,7 +1197,11 @@ function getSelectedLabelMap() {
       over_fireplace: 'est.ad.fireplace',
       bracket_advice: 'est.ad.bracketAdvice',
       soundbar: 'est.ad.soundbar',
-      ps5_led: 'est.ad.ps5Led'
+      ps5_led: 'est.ad.ps5Led',
+      fans_lights: 'est.ad.fansLights',
+      security_cam: 'est.ad.securityCam',
+      shelves_decor: 'est.ad.shelvesDecor',
+      assembly_repairs: 'est.ad.assemblyRepairs'
     }
   };
 }
@@ -1110,8 +1213,12 @@ function renderEstimate() {
   const baseMeta = BASES[state.base];
   const wallPrice = WALLS[state.wall].price;
   const cablePrice = CABLES[state.cable].price;
+  const cableCount = state.cable === 'none' ? 0 : state.cableQty;
+  const cableTotal = cablePrice * cableCount;
+  const extra55Total = state.extraTv55 * 110;
+  const extraOver55Total = state.extraTvOver55 * 150;
 
-  let pricedSubtotal = (baseMeta.price || 0) + wallPrice + cablePrice;
+  let pricedSubtotal = (baseMeta.price || 0) + extra55Total + extraOver55Total + wallPrice + cableTotal;
   let hasQuoteExtras = baseMeta.isCustom;
   const lines = [];
 
@@ -1120,14 +1227,28 @@ function renderEstimate() {
     val: baseMeta.isCustom ? t('est.quoteWord') : `${t('ticket.fromPrefix')} $${baseMeta.price}`
   });
 
+  if (state.extraTv55 > 0) {
+    lines.push({
+      label: `${state.extraTv55}× ${t('est.extraTv55')}`,
+      val: `+$${extra55Total}`
+    });
+  }
+
+  if (state.extraTvOver55 > 0) {
+    lines.push({
+      label: `${state.extraTvOver55}× ${t('est.extraTvOver55')}`,
+      val: `+$${extraOver55Total}`
+    });
+  }
+
   lines.push({
     label: `${t('ticket.wallLabel')}: ${t(keys.wallKey)}`,
     val: wallPrice > 0 ? `+$${wallPrice}` : '$0'
   });
 
   lines.push({
-    label: `${t('ticket.cableLabel')}: ${t(keys.cableKey)}`,
-    val: cablePrice > 0 ? `+$${cablePrice}` : '$0'
+    label: `${t('ticket.cableLabel')}: ${t(keys.cableKey)}${cableCount > 1 ? ` (×${cableCount})` : ''}`,
+    val: cableTotal > 0 ? `+$${cableTotal}` : '$0'
   });
 
   state.addons.forEach((adKey) => {
@@ -1237,6 +1358,20 @@ function initEstimator() {
       if (chk.checked) state.addons.add(chk.value);
       else state.addons.delete(chk.value);
       renderEstimate();
+    });
+  });
+
+  document.querySelectorAll('.qty-btn[data-qty-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-qty-target');
+      const delta = parseInt(btn.getAttribute('data-qty-delta') || '0', 10);
+      if (!target || !(target in state)) return;
+      const min = target === 'cableQty' ? 1 : 0;
+      const next = Math.min(10, Math.max(min, (state[target] || 0) + delta));
+      if (next !== state[target]) {
+        state[target] = next;
+        renderEstimate();
+      }
     });
   });
 
