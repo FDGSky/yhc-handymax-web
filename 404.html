@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found (404) — YHC Handymax Solutions</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#07212E">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261214">
+  <style>
+    .yhc-404-wrap {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+      background: var(--stone);
+    }
+    .yhc-404-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-lg);
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .yhc-404-card img { margin: 0 auto 16px; width: 52px; height: 52px; object-fit: contain; }
+    .yhc-404-code {
+      display: inline-block; margin-bottom: 10px;
+      font-size: 12.5px; font-weight: 700; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .yhc-404-card h1 {
+      margin: 0 0 10px; font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(1.7rem, 4vw, 2.3rem); color: var(--navy); letter-spacing: -0.03em;
+    }
+    .yhc-404-card p { margin: 0 0 24px; color: var(--ink-2); font-size: 15.5px; }
+    .yhc-404-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <main class="yhc-404-wrap">
+    <section class="yhc-404-card" aria-labelledby="yhc404Title">
+      <img src="./assets/yhc_logo_mark.webp" width="52" height="52" alt="YHC Handymax Solutions">
+      <span class="yhc-404-code">Error 404</span>
+      <h1 id="yhc404Title">We couldn&apos;t find that page</h1>
+      <p>Return to our main Miami-Dade &amp; Broward TV mounting page to check pricing, build an estimate, or message us directly on WhatsApp.</p>
+      <div class="yhc-404-actions">
+        <a href="./index.html" class="btn btn-navy">Back to Home</a>
+        <a href="https://wa.me/17864744728" target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp Now</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
